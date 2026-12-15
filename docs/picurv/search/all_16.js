@@ -59,8 +59,9 @@ var searchData=
   ['ksc_56',['ksc',['../variables_8h.html#a3e8bcd710c619c329608b6f7da5f1ea1',1,'UserCtx::ksc'],['../variables_8h.html#aa2740545fceacde9a9d1c1a6d073c711',1,'UserMG::ksc']]],
   ['ksentinel_57',['kSentinel',['../test__post__compute__mpi_8c.html#a23e7a89e842a119b9a49ab98779f1b90',1,'test_post_compute_mpi.c']]],
   ['ksp_58',['ksp',['../variables_8h.html#ad4fcce0981f153a693d86659b81531a3',1,'UserCtx']]],
-  ['ksp_20stack_20in_20code_59',['2. Multigrid/KSP Stack In Code',['../25_Pressure_Poisson_GMRES_Multigrid.html#p25_mg_sec',1,'']]],
-  ['ksp_5ftotal_60',['ksp_total',['../test__momentum__newton__boundary__fixedpoint_8c.html#a7f17220503f22d34f0dda7059bff14c1',1,'SolveResult']]],
-  ['kverificationvariablenames_61',['kVerificationVariableNames',['../verification__sources_8c.html#a7246c4a8c17519664c2e6c147e1f5094',1,'verification_sources.c']]],
-  ['kzet_62',['KZet',['../variables_8h.html#ad6b708fb886f2f7b49f28d4466af5fa0',1,'UserCtx']]]
+  ['ksp_20reason_59',['12c57d08-poisson-ksp-reason',['../md_docs_2changelog_8d_212c57d08-poisson-ksp-reason.html',1,'']]],
+  ['ksp_20stack_20in_20code_60',['2. Multigrid/KSP Stack In Code',['../25_Pressure_Poisson_GMRES_Multigrid.html#p25_mg_sec',1,'']]],
+  ['ksp_5ftotal_61',['ksp_total',['../test__momentum__newton__boundary__fixedpoint_8c.html#a7f17220503f22d34f0dda7059bff14c1',1,'SolveResult']]],
+  ['kverificationvariablenames_62',['kVerificationVariableNames',['../verification__sources_8c.html#a7246c4a8c17519664c2e6c147e1f5094',1,'verification_sources.c']]],
+  ['kzet_63',['KZet',['../variables_8h.html#ad6b708fb886f2f7b49f28d4466af5fa0',1,'UserCtx']]]
 ];
