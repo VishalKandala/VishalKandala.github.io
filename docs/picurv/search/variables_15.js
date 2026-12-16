@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['u_0',['u',['../variables_8h.html#ade7b341bb65521be00d2eca69d283b4b',1,'IBMVNodes::u'],['../variables_8h.html#a86894f52deb3b0fb3cf22dc3cdf94120',1,'IBMNodes::u']]],
+  ['u_0',['u',['../variables_8h.html#a86894f52deb3b0fb3cf22dc3cdf94120',1,'IBMNodes::u'],['../variables_8h.html#ade7b341bb65521be00d2eca69d283b4b',1,'IBMVNodes::u']]],
   ['u_5fref_1',['U_ref',['../variables_8h.html#aecd5e36365d3d40c5e7e707a93668e92',1,'ScalingCtx']]],
   ['ubcs_2',['Ubcs',['../variables_8h.html#a6ef13ed6ab8f82c44bd8a81739ff90e2',1,'BCS']]],
   ['ucat_3',['Ucat',['../variables_8h.html#aa1823d873982755996b7335f43732af4',1,'UserCtx']]],
@@ -19,9 +19,9 @@ var searchData=
   ['unclassified_5fcomponent_16',['UNCLASSIFIED_COMPONENT',['../namespacepicurv__cli_1_1storage_1_1models.html#ad68222d3b57836c442ee9e9325a17887',1,'picurv_cli::storage::models']]],
   ['unitless_17',['UNITLESS',['../namespacepicurv__cli_1_1core.html#a367591e8e96863ceb5dafa79ba611544',1,'picurv_cli::core']]],
   ['uold_18',['uold',['../variables_8h.html#a527e6b332c27519b8b8130092c2152b0',1,'IBMNodes::uold'],['../variables_8h.html#ad7014b3dc4fc7917a25981f1cb452908',1,'IBMVNodes::uold']]],
-  ['updateubcs_19',['UpdateUbcs',['../structBoundaryCondition.html#aef72fac9d199da100309915f586c305f',1,'BoundaryCondition']]],
+  ['updateubcs_19',['UpdateUbcs',['../variables_8h.html#aef72fac9d199da100309915f586c305f',1,'BoundaryCondition']]],
   ['upper_20',['upper',['../expression_8c.html#ae6d32a13b25a70793cff06b93081d386',1,'ExpressionNode']]],
-  ['urm1_21',['urm1',['../variables_8h.html#a042de1127487e0957e2d1f3f7f4daf84',1,'IBMVNodes::urm1'],['../variables_8h.html#af9f4d9e8e8d826b857c4a29003dfb75e',1,'IBMNodes::urm1']]],
+  ['urm1_21',['urm1',['../variables_8h.html#af9f4d9e8e8d826b857c4a29003dfb75e',1,'IBMNodes::urm1'],['../variables_8h.html#a042de1127487e0957e2d1f3f7f4daf84',1,'IBMVNodes::urm1']]],
   ['usage_22',['USAGE',['../namespacecheck__statistics__nodal__consistency.html#a81fb80a439a6f0872dec5be0f3ff8865',1,'check_statistics_nodal_consistency']]],
   ['usecfg_23',['useCfg',['../variables_8h.html#ab342b9a07bb00be469836bd6974b0c93',1,'SimCtx']]],
   ['useprofilingselectedfuncscfg_24',['useProfilingSelectedFuncsCfg',['../variables_8h.html#a9e2b8b5d5e24da89966e2118688459b3',1,'SimCtx']]],

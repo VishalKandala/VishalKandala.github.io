@@ -27,7 +27,7 @@ var searchData=
   ['_5fmatplotlib_5fpyplot_24',['_MATPLOTLIB_PYPLOT',['../namespacepicurv__cli_1_1core.html#acf51fd31730b7415ce611ab2b5008547',1,'picurv_cli::core']]],
   ['_5fmonitor_5fschema_25',['_MONITOR_SCHEMA',['../namespacepicurv__cli_1_1core.html#a95e65f9cbda06fbf53a800eaff4a1426',1,'picurv_cli::core']]],
   ['_5fnumeric_5fbc_5fparams_26',['_NUMERIC_BC_PARAMS',['../namespacepicurv__cli_1_1core.html#a7fc92fc5976a91558d69001408bcecbe',1,'picurv_cli::core']]],
-  ['_5fnumpy_5fmodule_27',['_numpy_module',['../namespacepicurv__cli_1_1periodic__spectral.html#aee5cb0d11b7832c1d3c1c0936d03d9fe',1,'picurv_cli.periodic_spectral._NUMPY_MODULE'],['../namespacepicurv__cli_1_1core.html#acac801137d07e9bc6338bb100f66abe6',1,'picurv_cli.core._NUMPY_MODULE']]],
+  ['_5fnumpy_5fmodule_27',['_NUMPY_MODULE',['../namespacepicurv__cli_1_1core.html#acac801137d07e9bc6338bb100f66abe6',1,'picurv_cli.core._NUMPY_MODULE'],['../namespacepicurv__cli_1_1periodic__spectral.html#aee5cb0d11b7832c1d3c1c0936d03d9fe',1,'picurv_cli.periodic_spectral._NUMPY_MODULE']]],
   ['_5fpackage_5fparent_28',['_package_parent',['../namespacepicurv__cli_1_1core.html#a0db0a3cfc1587e7a29ebb6a04e11dae0',1,'picurv_cli::core']]],
   ['_5fparallel_5fgzip_5fvalues_29',['_PARALLEL_GZIP_VALUES',['../namespacepicurv__cli_1_1storage_1_1models.html#a6fad068d71a54996fd414583ddc5603f',1,'picurv_cli::storage::models']]],
   ['_5fpicurv_5flog_5flevel_30',['_picurv_log_level',['../logging_8h.html#a23deb2fe97ed7f227fb889d2344e3041',1,'_picurv_log_level:&#160;logging.c'],['../logging_8c.html#a23deb2fe97ed7f227fb889d2344e3041',1,'_picurv_log_level:&#160;logging.c']]],

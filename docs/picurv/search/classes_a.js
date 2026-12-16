@@ -6,6 +6,6 @@ var searchData=
   ['momentumnewtonkrylovcontext_3',['MomentumNewtonKrylovContext',['../momentum__newton__krylov_8c.html#structMomentumNewtonKrylovContext',1,'']]],
   ['momentumpreconditionerdescription_4',['MomentumPreconditionerDescription',['../momentum__newton__krylov_8c.html#structMomentumPreconditionerDescription',1,'']]],
   ['momentumpreconditionerengine_5',['MomentumPreconditionerEngine',['../momentum__newton__krylov_8c.html#structMomentumPreconditionerEngine',1,'']]],
-  ['momentumpreconditionermodelops_6',['MomentumPreconditionerModelOps',['../structMomentumPreconditionerModelOps.html',1,'']]],
+  ['momentumpreconditionermodelops_6',['MomentumPreconditionerModelOps',['../momentum__newton__krylov_8c.html#structMomentumPreconditionerModelOps',1,'']]],
   ['momstabilityreport_7',['MomStabilityReport',['../momentumsolvers_8h.html#structMomStabilityReport',1,'']]]
 ];

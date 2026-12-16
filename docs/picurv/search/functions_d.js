@@ -20,6 +20,6 @@ var searchData=
   ['normalize_5ftarget_17',['normalize_target',['../namespacecheck__markdown__links.html#a6ef883a74d5e7da7bc895071df08e5b8',1,'check_markdown_links']]],
   ['normalizegridvectorbycount_18',['NormalizeGridVectorByCount',['../group__scatter__module__internal.html#ga95939f29ec3dfbb729bcceee7f138958',1,'interpolation.c']]],
   ['normalizepathlexically_19',['NormalizePathLexically',['../setup_8c.html#a4202b549dcc430ce168fcbf60605288b',1,'setup.c']]],
-  ['normalizerelativefield_20',['normalizerelativefield',['../postprocessing__kernels_8h.html#a86d13bca79c1355ce808509a999a1d88',1,'NormalizeRelativeField(UserCtx *user, const char *relative_field_name):&#160;postprocessing_kernels.c'],['../postprocessing__kernels_8c.html#a86d13bca79c1355ce808509a999a1d88',1,'NormalizeRelativeField(UserCtx *user, const char *relative_field_name):&#160;postprocessing_kernels.c']]],
+  ['normalizerelativefield_20',['NormalizeRelativeField',['../postprocessing__kernels_8h.html#a86d13bca79c1355ce808509a999a1d88',1,'NormalizeRelativeField(UserCtx *user, const char *relative_field_name):&#160;postprocessing_kernels.c'],['../postprocessing__kernels_8c.html#a86d13bca79c1355ce808509a999a1d88',1,'NormalizeRelativeField(UserCtx *user, const char *relative_field_name):&#160;postprocessing_kernels.c']]],
   ['nu_5ft_21',['nu_t',['../wallfunction_8h.html#adc08703381597f75ccb620bf30d90ae1',1,'nu_t(double yplus):&#160;wallfunction.c'],['../wallfunction_8c.html#adc08703381597f75ccb620bf30d90ae1',1,'nu_t(double yplus):&#160;wallfunction.c']]]
 ];

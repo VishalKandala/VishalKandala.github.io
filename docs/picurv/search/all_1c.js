@@ -11,6 +11,6 @@ var searchData=
   ['quality_20report_8',['5.1 Reading the Quality Report',['../48_Grid_Generator_Guide.html#p48_quality_ssec',1,'']]],
   ['quantities_20and_20post_20processing_9',['8. Derived Quantities and Post-Processing',['../58_Field_Statistics.html#p58_derived_sec',1,'']]],
   ['questions_10',['8.1 Three Different Questions',['../52_Run_Artifact_Lifecycle_Contract.html#p52_compat_axes_sub',1,'']]],
-  ['quick_20start_11',['quick start',['../40_Testing_and_Quality_Guide.html#p40_quickstart_sec',1,'2. Quick Start'],['../41_Getting_Started_Index.html',1,'Quick Start']]],
+  ['quick_20start_11',['Quick Start',['../40_Testing_and_Quality_Guide.html#p40_quickstart_sec',1,'2. Quick Start'],['../41_Getting_Started_Index.html',1,'Quick Start']]],
   ['qvec_12',['qvec',['../variables_8h.html#a60a431e3afef70dd349484124d5a561b',1,'IBMNodes']]]
 ];
