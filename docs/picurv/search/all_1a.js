@@ -26,7 +26,7 @@ var searchData=
   ['offline_20recommended_20first_23',['5.1 Offline (Recommended First)',['../17_Workflow_Extensibility.html#p17_ml_offline_ssec',1,'']]],
   ['offload_20policy_20entries_24',['9.2 Offload Policy Entries',['../61_Storage_Management_Guide.html#p61_cap_policy_sec',1,'']]],
   ['offset_25',['4500402c-bboxlist-block-offset',['../md_docs_2changelog_8d_24500402c-bboxlist-block-offset.html',1,'']]],
-  ['offsets_26',['offsets',['../variables_8h.html#a58031a9f370a4f28a35c5e48d65f5450',1,'VTKMetaData']]],
+  ['offsets_26',['offsets',['../md_docs_2changelog_8d_24c365eef-vtk-64bit-offsets.html',1,'4c365eef-vtk-64bit-offsets'],['../variables_8h.html#a58031a9f370a4f28a35c5e48d65f5450',1,'VTKMetaData::offsets']]],
   ['ogrid_27',['OGRID',['../variables_8h.html#a0a00003814ee8095a2c39d1d5cba08faadd03a62c8db17bc188262f525a1f4871',1,'variables.h']]],
   ['old_20data_28',['4. Finding and Restoring Old Data',['../61_Storage_Management_Guide.html#p61_restore_sec',1,'']]],
   ['ompi_20mca_20singletons_29',['ac75448a-ompi-mca-singletons',['../md_docs_2changelog_8d_2ac75448a-ompi-mca-singletons.html',1,'']]],
