@@ -48,12 +48,14 @@ var searchData=
   ['998a037_2dpoisson_2doption_2dmatrix_2emd_45',['998a037-poisson-option-matrix.md',['../998a037-poisson-option-matrix_8md.html',1,'']]],
   ['9aebaf8_20seed_20cell_20hint_46',['9aebaf8-seed-cell-hint',['../md_docs_2changelog_8d_29aebaf8-seed-cell-hint.html',1,'']]],
   ['9aebaf8_2dseed_2dcell_2dhint_2emd_47',['9aebaf8-seed-cell-hint.md',['../9aebaf8-seed-cell-hint_8md.html',1,'']]],
-  ['9f1a8acb_20untimed_20kernels_48',['9f1a8acb-untimed-kernels',['../md_docs_2changelog_8d_29f1a8acb-untimed-kernels.html',1,'']]],
-  ['9f1a8acb_2duntimed_2dkernels_2emd_49',['9f1a8acb-untimed-kernels.md',['../9f1a8acb-untimed-kernels_8md.html',1,'']]],
-  ['9f8703f_20profiler_20petsc_20events_50',['9f8703f-profiler-petsc-events',['../md_docs_2changelog_8d_29f8703f-profiler-petsc-events.html',1,'']]],
-  ['9f8703f_2dprofiler_2dpetsc_2devents_2emd_51',['9f8703f-profiler-petsc-events.md',['../9f8703f-profiler-petsc-events_8md.html',1,'']]],
-  ['9fa84097_20persistent_20momentum_20solvers_52',['9fa84097-persistent-momentum-solvers',['../md_docs_2changelog_8d_29fa84097-persistent-momentum-solvers.html',1,'']]],
-  ['9fa84097_2dpersistent_2dmomentum_2dsolvers_2emd_53',['9fa84097-persistent-momentum-solvers.md',['../9fa84097-persistent-momentum-solvers_8md.html',1,'']]],
-  ['9fc2a2c_20face_20plane_20sync_20class_54',['9fc2a2c-face-plane-sync-class',['../md_docs_2changelog_8d_29fc2a2c-face-plane-sync-class.html',1,'']]],
-  ['9fc2a2c_2dface_2dplane_2dsync_2dclass_2emd_55',['9fc2a2c-face-plane-sync-class.md',['../9fc2a2c-face-plane-sync-class_8md.html',1,'']]]
+  ['9c5e46b9_20tests_20strip_20git_20env_48',['9c5e46b9-tests-strip-git-env',['../md_docs_2changelog_8d_29c5e46b9-tests-strip-git-env.html',1,'']]],
+  ['9c5e46b9_2dtests_2dstrip_2dgit_2denv_2emd_49',['9c5e46b9-tests-strip-git-env.md',['../9c5e46b9-tests-strip-git-env_8md.html',1,'']]],
+  ['9f1a8acb_20untimed_20kernels_50',['9f1a8acb-untimed-kernels',['../md_docs_2changelog_8d_29f1a8acb-untimed-kernels.html',1,'']]],
+  ['9f1a8acb_2duntimed_2dkernels_2emd_51',['9f1a8acb-untimed-kernels.md',['../9f1a8acb-untimed-kernels_8md.html',1,'']]],
+  ['9f8703f_20profiler_20petsc_20events_52',['9f8703f-profiler-petsc-events',['../md_docs_2changelog_8d_29f8703f-profiler-petsc-events.html',1,'']]],
+  ['9f8703f_2dprofiler_2dpetsc_2devents_2emd_53',['9f8703f-profiler-petsc-events.md',['../9f8703f-profiler-petsc-events_8md.html',1,'']]],
+  ['9fa84097_20persistent_20momentum_20solvers_54',['9fa84097-persistent-momentum-solvers',['../md_docs_2changelog_8d_29fa84097-persistent-momentum-solvers.html',1,'']]],
+  ['9fa84097_2dpersistent_2dmomentum_2dsolvers_2emd_55',['9fa84097-persistent-momentum-solvers.md',['../9fa84097-persistent-momentum-solvers_8md.html',1,'']]],
+  ['9fc2a2c_20face_20plane_20sync_20class_56',['9fc2a2c-face-plane-sync-class',['../md_docs_2changelog_8d_29fc2a2c-face-plane-sync-class.html',1,'']]],
+  ['9fc2a2c_2dface_2dplane_2dsync_2dclass_2emd_57',['9fc2a2c-face-plane-sync-class.md',['../9fc2a2c-face-plane-sync-class_8md.html',1,'']]]
 ];

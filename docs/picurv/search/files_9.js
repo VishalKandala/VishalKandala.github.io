@@ -10,8 +10,9 @@ var searchData=
   ['995fa2f5_2dparticle_2dinlets_2emd_7',['995fa2f5-particle-inlets.md',['../995fa2f5-particle-inlets_8md.html',1,'']]],
   ['998a037_2dpoisson_2doption_2dmatrix_2emd_8',['998a037-poisson-option-matrix.md',['../998a037-poisson-option-matrix_8md.html',1,'']]],
   ['9aebaf8_2dseed_2dcell_2dhint_2emd_9',['9aebaf8-seed-cell-hint.md',['../9aebaf8-seed-cell-hint_8md.html',1,'']]],
-  ['9f1a8acb_2duntimed_2dkernels_2emd_10',['9f1a8acb-untimed-kernels.md',['../9f1a8acb-untimed-kernels_8md.html',1,'']]],
-  ['9f8703f_2dprofiler_2dpetsc_2devents_2emd_11',['9f8703f-profiler-petsc-events.md',['../9f8703f-profiler-petsc-events_8md.html',1,'']]],
-  ['9fa84097_2dpersistent_2dmomentum_2dsolvers_2emd_12',['9fa84097-persistent-momentum-solvers.md',['../9fa84097-persistent-momentum-solvers_8md.html',1,'']]],
-  ['9fc2a2c_2dface_2dplane_2dsync_2dclass_2emd_13',['9fc2a2c-face-plane-sync-class.md',['../9fc2a2c-face-plane-sync-class_8md.html',1,'']]]
+  ['9c5e46b9_2dtests_2dstrip_2dgit_2denv_2emd_10',['9c5e46b9-tests-strip-git-env.md',['../9c5e46b9-tests-strip-git-env_8md.html',1,'']]],
+  ['9f1a8acb_2duntimed_2dkernels_2emd_11',['9f1a8acb-untimed-kernels.md',['../9f1a8acb-untimed-kernels_8md.html',1,'']]],
+  ['9f8703f_2dprofiler_2dpetsc_2devents_2emd_12',['9f8703f-profiler-petsc-events.md',['../9f8703f-profiler-petsc-events_8md.html',1,'']]],
+  ['9fa84097_2dpersistent_2dmomentum_2dsolvers_2emd_13',['9fa84097-persistent-momentum-solvers.md',['../9fa84097-persistent-momentum-solvers_8md.html',1,'']]],
+  ['9fc2a2c_2dface_2dplane_2dsync_2dclass_2emd_14',['9fc2a2c-face-plane-sync-class.md',['../9fc2a2c-face-plane-sync-class_8md.html',1,'']]]
 ];
