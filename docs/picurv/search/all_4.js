@@ -156,8 +156,10 @@ var searchData=
   ['4dac690_2dsummarize_2dprofile_2dseries_2emd_153',['4dac690-summarize-profile-series.md',['../4dac690-summarize-profile-series_8md.html',1,'']]],
   ['4de9c40_20les_20cs_20effective_20layout_20labels_154',['4de9c40-les-cs-effective-layout-labels',['../md_docs_2changelog_8d_24de9c40-les-cs-effective-layout-labels.html',1,'']]],
   ['4de9c40_2dles_2dcs_2deffective_2dlayout_2dlabels_2emd_155',['4de9c40-les-cs-effective-layout-labels.md',['../4de9c40-les-cs-effective-layout-labels_8md.html',1,'']]],
-  ['4e7ec11e_20particles_20per_20cell_156',['4e7ec11e-particles-per-cell',['../md_docs_2changelog_8d_24e7ec11e-particles-per-cell.html',1,'']]],
-  ['4e7ec11e_2dparticles_2dper_2dcell_2emd_157',['4e7ec11e-particles-per-cell.md',['../4e7ec11e-particles-per-cell_8md.html',1,'']]],
-  ['4f7700c7_20ownership_20note_158',['4f7700c7-ownership-note',['../md_docs_2changelog_8d_24f7700c7-ownership-note.html',1,'']]],
-  ['4f7700c7_2downership_2dnote_2emd_159',['4f7700c7-ownership-note.md',['../4f7700c7-ownership-note_8md.html',1,'']]]
+  ['4e41087d_20continue_20statistics_20windows_20by_20name_156',['4e41087d-continue-statistics-windows-by-name',['../md_docs_2changelog_8d_24e41087d-continue-statistics-windows-by-name.html',1,'']]],
+  ['4e41087d_2dcontinue_2dstatistics_2dwindows_2dby_2dname_2emd_157',['4e41087d-continue-statistics-windows-by-name.md',['../4e41087d-continue-statistics-windows-by-name_8md.html',1,'']]],
+  ['4e7ec11e_20particles_20per_20cell_158',['4e7ec11e-particles-per-cell',['../md_docs_2changelog_8d_24e7ec11e-particles-per-cell.html',1,'']]],
+  ['4e7ec11e_2dparticles_2dper_2dcell_2emd_159',['4e7ec11e-particles-per-cell.md',['../4e7ec11e-particles-per-cell_8md.html',1,'']]],
+  ['4f7700c7_20ownership_20note_160',['4f7700c7-ownership-note',['../md_docs_2changelog_8d_24f7700c7-ownership-note.html',1,'']]],
+  ['4f7700c7_2downership_2dnote_2emd_161',['4f7700c7-ownership-note.md',['../4f7700c7-ownership-note_8md.html',1,'']]]
 ];

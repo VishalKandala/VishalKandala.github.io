@@ -270,16 +270,23 @@ $(function() { codefold.init(); });
 </ul>
 <p>What remains after <span class="tt">offload</span> is selected by a semantic policy. <span class="tt">metadata-only</span> retains configuration, scheduler metadata, logs, and the storage marker; <span class="tt">restart-ready</span> also retains run inputs and the newest committed checkpoint; <span class="tt">analysis-ready</span> retains analysis and visualization products in addition to what <span class="tt">metadata-only</span> keeps, but no inputs or checkpoint. An explicit <span class="tt">--keep-latest-checkpoint</span> can add the newest checkpoint to another policy. Whole-study offload applies the same component classification inside each numbered member.</p>
 <p>The policy, <span class="tt">--retain</span>, and <span class="tt">--drop</span> choose only what stays local; they never change what is uploaded. A run or study archive always holds the whole artifact, checkpoints included, and <span class="tt">restore</span> can later fetch selected checkpoints from it. Only a workspace archive leaves anything out: its runs and studies, and <span class="tt">inputs/</span> unless asked for.</p>
-<p>The local state shown by <span class="tt">status</span> and <span class="tt">summarize</span> is:</p>
+<p>The local state shown by <span class="tt">status</span> and <span class="tt">summarize</span> is read from the artifact's local storage marker, <span class="tt">.picurv-storage.json</span>, which <span class="tt">protect</span> and <span class="tt">offload</span> write after the archive verified and <span class="tt">restore</span> writes for what it restored:</p>
 <ul>
 <li><span class="tt"><a class="el" href="logging_8h.html#a3758dd5d300a594312c95bc393378df0" title="Logging scope definitions for controlling message output.">LOCAL</a></span>: no PICurv archive marker exists;</li>
-<li><span class="tt">PROTECTED</span>: a verified archive exists and all local files remain; files written after it was made, such as new post output, are not in it until the next <span class="tt">protect</span> (an <span class="tt">offload</span> of a changed artifact archives it again before pruning);</li>
+<li><span class="tt">PROTECTED</span>: the marker names an archive that verified when it was made, and all local files remain; files written after it was made, such as new post output, are not in it until the next <span class="tt">protect</span> (an <span class="tt">offload</span> of a changed artifact archives it again before pruning);</li>
 <li><span class="tt">COLD</span>: heavy local payload was pruned;</li>
 <li><span class="tt">PARTIAL</span>: selected checkpoints were restored, but the complete archive is not local;</li>
 <li><span class="tt">BUSY</span>: a known local stage or Slurm job is active;</li>
 <li><span class="tt">BROKEN</span>: the local storage marker exists but is unreadable, or names no archive; this means the artifact claims a remote copy nobody can locate, not that data was lost.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="p61_setup_sec"></a>
+<p>The marker is not proof that the archive is still on the remote. <span class="tt">status --check-remote</span> reads, on the profile's remote, the manifest and completion marker of each archive a marker names, once per archive (chunk checksums are left to <span class="tt">verify</span>), and shows two more states:</p>
+<ul>
+<li><span class="tt">MISSING</span>: the remote answered and holds no complete archive under that ID;</li>
+<li><span class="tt">UNVERIFIED</span>: the remote could not be read, or the manifest is invalid.</li>
+</ul>
+<p>It prints the reason for each and exits non-zero when any archive is not confirmed. In JSON output every artifact whose marker names an archive carries <span class="tt">remote_check</span> with <span class="tt">state</span> (<span class="tt">PRESENT</span>, <span class="tt">MISSING</span> or <span class="tt">UNVERIFIED</span>), <span class="tt">archive_id</span>, <span class="tt">remote</span>, and <span class="tt">detail</span>, and <span class="tt">storage.state</span> keeps the marker's state. <span class="tt">BUSY</span> still takes precedence in the state column. The remote checked is the selected profile's, as for <span class="tt">verify</span>, not the <span class="tt">remote</span> the marker recorded, so an archive made through another profile can read as <span class="tt">MISSING</span> here; select that profile with <span class="tt">--profile</span> or <span class="tt">--storage-config</span>. Check the remote, or run <span class="tt">verify</span>, before pruning anything on the strength of a <span class="tt">PROTECTED</span> or <span class="tt">COLD</span> marker:</p>
+<div class="fragment"><div class="line">picurv storage status --run-dir runs/channel_20260824-143000 --check-remote</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="p61_setup_sec"></a>
 2. One-Time Setup</h1>
 <p>Install <span class="tt">rclone</span>, configure credentials with <span class="tt">rclone config</span>, and test the remote using <span class="tt">rclone</span> itself. PICurv never stores cloud passwords, tokens, or access keys. Its workspace file contains only a remote path and storage policy.</p>
 <p>Google Drive allows several folders with one name. PICurv creates each archive folder once before its parallel workers upload into it, so its own uploads leave one folder per name. A Drive remote that already holds duplicate folders (<span class="tt">rclone dedupe <a class="el" href="variables_8h.html#structlist" title="Head of a generic C-style linked list.">list</a> &lt;remote:path&gt;</span> lists them) can be merged with <span class="tt">rclone dedupe --dedupe-mode merge &lt;remote:path&gt;</span>.</p>
@@ -529,7 +536,7 @@ $(function() { codefold.init(); });
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="p61_reference_sec"></a>
 9. Command Reference</h1>
 <div class="fragment"><div class="line">picurv storage setup    configure and verify a non-secret rclone profile</div>
-<div class="line">picurv storage status   inspect local lifecycle/storage state</div>
+<div class="line">picurv storage status   inspect local lifecycle/storage state; --check-remote confirms archives</div>
 <div class="line">picurv storage plan     preview chunks, compression, dependencies, and safety</div>
 <div class="line">picurv storage protect  upload and verify; retain all local files</div>
 <div class="line">picurv storage offload  upload and verify; prune verified heavy payload</div>

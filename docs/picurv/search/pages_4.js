@@ -132,6 +132,7 @@ var searchData=
   ['4c365eef_20vtk_2064bit_20offsets_129',['4c365eef-vtk-64bit-offsets',['../md_docs_2changelog_8d_24c365eef-vtk-64bit-offsets.html',1,'']]],
   ['4dac690_20summarize_20profile_20series_130',['4dac690-summarize-profile-series',['../md_docs_2changelog_8d_24dac690-summarize-profile-series.html',1,'']]],
   ['4de9c40_20les_20cs_20effective_20layout_20labels_131',['4de9c40-les-cs-effective-layout-labels',['../md_docs_2changelog_8d_24de9c40-les-cs-effective-layout-labels.html',1,'']]],
-  ['4e7ec11e_20particles_20per_20cell_132',['4e7ec11e-particles-per-cell',['../md_docs_2changelog_8d_24e7ec11e-particles-per-cell.html',1,'']]],
-  ['4f7700c7_20ownership_20note_133',['4f7700c7-ownership-note',['../md_docs_2changelog_8d_24f7700c7-ownership-note.html',1,'']]]
+  ['4e41087d_20continue_20statistics_20windows_20by_20name_132',['4e41087d-continue-statistics-windows-by-name',['../md_docs_2changelog_8d_24e41087d-continue-statistics-windows-by-name.html',1,'']]],
+  ['4e7ec11e_20particles_20per_20cell_133',['4e7ec11e-particles-per-cell',['../md_docs_2changelog_8d_24e7ec11e-particles-per-cell.html',1,'']]],
+  ['4f7700c7_20ownership_20note_134',['4f7700c7-ownership-note',['../md_docs_2changelog_8d_24f7700c7-ownership-note.html',1,'']]]
 ];

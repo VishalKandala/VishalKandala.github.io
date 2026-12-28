@@ -1,7 +1,5 @@
 var searchData=
 [
-  ['velocitypointinterpolator_0',['VelocityPointInterpolator',['../interpolation_8h.html#a2467e9ba058a5b4a14b158a5fb3190f2',1,'interpolation.h']]],
-  ['verificationfieldconfig_1',['VerificationFieldConfig',['../variables_8h.html#adfa94cf8a9ea901620200f34000a06ed',1,'variables.h']]],
-  ['vtkfieldinfo_2',['VTKFieldInfo',['../variables_8h.html#a5edbfeb2b39ca8a3b6c74d6f1f3586c7',1,'variables.h']]],
-  ['vtkmetadata_3',['VTKMetaData',['../variables_8h.html#ac41abc41e23100f2a2231147d83d2022',1,'variables.h']]]
+  ['userctx_0',['UserCtx',['../variables_8h.html#a8af80dea40db36357149fbf3f19bdb1e',1,'variables.h']]],
+  ['usermg_1',['UserMG',['../variables_8h.html#a4fbd51eff54ceced404bfcd85622fdeb',1,'variables.h']]]
 ];

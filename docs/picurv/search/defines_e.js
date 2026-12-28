@@ -49,13 +49,14 @@ var searchData=
   ['picurv_5fstringize_46',['PICURV_STRINGIZE',['../setup_8c.html#a7b23b19ae4b2e1383580892e3b55fc6d',1,'setup.c']]],
   ['picurv_5fstringize_5f_47',['PICURV_STRINGIZE_',['../setup_8c.html#a03d305bf661f1882ba0236dd349cf4d6',1,'setup.c']]],
   ['picurv_5ftest_5ferr_5fenvironment_48',['PICURV_TEST_ERR_ENVIRONMENT',['../test__install__check_8c.html#a99c268433ad99616cf4cf2a0eeba1285',1,'test_install_check.c']]],
-  ['picurv_5fwindow_5fhash_5fgroup_5fcount_49',['PICURV_WINDOW_HASH_GROUP_COUNT',['../statistics__window_8h.html#a2a82a031074f5c3dd347e92f4eabc3f7',1,'statistics_window.h']]],
-  ['picurv_5fwindow_5fhash_5fgroup_5flength_50',['PICURV_WINDOW_HASH_GROUP_LENGTH',['../statistics__window_8h.html#a34061814a8f2d50b1953ff98e5491b1a',1,'statistics_window.h']]],
-  ['picurv_5fwindow_5fmax_5frequests_51',['PICURV_WINDOW_MAX_REQUESTS',['../statistics__window_8h.html#aeb05becae7bb23ba8ffbef68ce6f00c0',1,'statistics_window.h']]],
-  ['picurv_5fwindow_5fname_5flength_52',['PICURV_WINDOW_NAME_LENGTH',['../statistics__window_8h.html#a941bf9e9e702ab5685723ded07e8b860',1,'statistics_window.h']]],
-  ['poisson_5fsolid_5fthreshold_53',['POISSON_SOLID_THRESHOLD',['../poisson_8h.html#a660aad096cd947485e4201ac58cdc38a',1,'poisson.h']]],
-  ['profile_5ffunction_5fbegin_54',['PROFILE_FUNCTION_BEGIN',['../logging_8h.html#ace99f3e207ccb2e46e9b782f9e57732e',1,'logging.h']]],
-  ['profile_5ffunction_5fend_55',['PROFILE_FUNCTION_END',['../logging_8h.html#a5fe7257f46131945aacf9a35e9de5874',1,'logging.h']]],
-  ['profile_5fhelper_5fbegin_56',['PROFILE_HELPER_BEGIN',['../logging_8h.html#a4e34da4fe2ec2ae0161a158343a52ebd',1,'logging.h']]],
-  ['profile_5fhelper_5fend_57',['PROFILE_HELPER_END',['../logging_8h.html#a4f64dc8a5be9d14bb172859fad97b8f3',1,'logging.h']]]
+  ['picurv_5fwalltime_5fguard_5fwrite_5fmargin_49',['PICURV_WALLTIME_GUARD_WRITE_MARGIN',['../runloop_8h.html#a989d8e098fc2a1decc371f55c798d6d4',1,'runloop.h']]],
+  ['picurv_5fwindow_5fhash_5fgroup_5fcount_50',['PICURV_WINDOW_HASH_GROUP_COUNT',['../statistics__window_8h.html#a2a82a031074f5c3dd347e92f4eabc3f7',1,'statistics_window.h']]],
+  ['picurv_5fwindow_5fhash_5fgroup_5flength_51',['PICURV_WINDOW_HASH_GROUP_LENGTH',['../statistics__window_8h.html#a34061814a8f2d50b1953ff98e5491b1a',1,'statistics_window.h']]],
+  ['picurv_5fwindow_5fmax_5frequests_52',['PICURV_WINDOW_MAX_REQUESTS',['../statistics__window_8h.html#aeb05becae7bb23ba8ffbef68ce6f00c0',1,'statistics_window.h']]],
+  ['picurv_5fwindow_5fname_5flength_53',['PICURV_WINDOW_NAME_LENGTH',['../statistics__window_8h.html#a941bf9e9e702ab5685723ded07e8b860',1,'statistics_window.h']]],
+  ['poisson_5fsolid_5fthreshold_54',['POISSON_SOLID_THRESHOLD',['../poisson_8h.html#a660aad096cd947485e4201ac58cdc38a',1,'poisson.h']]],
+  ['profile_5ffunction_5fbegin_55',['PROFILE_FUNCTION_BEGIN',['../logging_8h.html#ace99f3e207ccb2e46e9b782f9e57732e',1,'logging.h']]],
+  ['profile_5ffunction_5fend_56',['PROFILE_FUNCTION_END',['../logging_8h.html#a5fe7257f46131945aacf9a35e9de5874',1,'logging.h']]],
+  ['profile_5fhelper_5fbegin_57',['PROFILE_HELPER_BEGIN',['../logging_8h.html#a4e34da4fe2ec2ae0161a158343a52ebd',1,'logging.h']]],
+  ['profile_5fhelper_5fend_58',['PROFILE_HELPER_END',['../logging_8h.html#a4f64dc8a5be9d14bb172859fad97b8f3',1,'logging.h']]]
 ];

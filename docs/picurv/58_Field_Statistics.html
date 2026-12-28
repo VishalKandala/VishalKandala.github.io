@@ -208,6 +208,7 @@ $(function() { codefold.init(); });
 2. Windows</h1>
 <p>A window is an independently accumulating average over a named stretch of physical time. Windows may overlap freely; each owns its own state, so two windows covering the same interval with different cadences do not interact. <span class="tt">start_time</span>, <span class="tt">end_time</span>, and <span class="tt">time_cadence</span> are written in seconds and reach the runtime divided by <span class="tt">length_ref / velocity_ref</span>, because the runtime's clock is solver time; see <a class="el" href="19_Nondimensionalization.html#p19_inputs_sec">3. Input Index</a>.</p>
 <p>A window is <span class="tt">pending</span> before its start time, <span class="tt">active</span> while accumulating, and <span class="tt">complete</span> once a bounded window passes its end. It records its requested and effective bounds, sample count, total weight, represented physical time, schedule position, last accepted event and time, resolved definition hash, and restart lineage.</p>
+<p>A window is identified by its name, not by its position in the list. A continued run picks up each saved window under its name, so windows may be reordered, and a window can be added when a run is continued: one the checkpoint does not hold starts fresh, <span class="tt">pending</span> with no samples, and becomes <span class="tt">active</span> at the first state it accepts after the continue step. A window declared at staging for a later start stays <span class="tt">pending</span> until then. A saved window cannot be dropped from a continued run (<a class="el" href="#p58_checkpoint_sec">7. Checkpoints, Restart, and Continuation</a>).</p>
 <h2 class="doxsection"><a class="anchor" id="p58_cadence_sub"></a>
 2.1 Cadence</h2>
 <p>Exactly one cadence is selected per window.</p>
@@ -357,9 +358,11 @@ M_2 = M_{2,A} + M_{2,B} + \frac{W_A W_B}{W}\delta^2 .
 <p>Schedule state is saved as well as reported state, and this is not cosmetic: the activation step anchors the step stride, the next time target anchors the absolute time grid, and the last event step is the duplicate-event guard. A restart that restored only the reported quantities would resume on a silently shifted schedule while still reporting a plausible sample count.</p>
 <p>Restart rules:</p>
 <ul>
-<li><span class="tt">--continue</span> resumes in place and continues a window when its hash matches, with a permitted <span class="tt">end_time</span> extension checked separately.</li>
+<li><span class="tt">--continue</span> resumes in place and continues each saved window when its hash matches, with a permitted <span class="tt">end_time</span> extension checked separately. <span class="tt">--continue
+  --statistics-state reset</span> starts every window over instead; the bundle at the continue step is not rewritten, so it keeps the earlier state until the next checkpoint.</li>
 <li><span class="tt">--restart-from</span> continues statistics only when the physical case identity and the definition hash both still match and continuation was explicitly requested. Otherwise the flow may restart while statistics reset under a new window name.</li>
-<li>Missing state for a requested continuation is fatal; it is never silently zeroed.</li>
+<li>Saved windows are matched to configured windows by name. A configured window the checkpoint does not hold starts fresh, with a warning naming it; it claims no samples, so no average is reported over samples it lacks. This includes a checkpoint written with no window at all.</li>
+<li>A saved window the continuing run no longer configures is fatal, and so is a rename, which leaves the old name unconfigured; <span class="tt">--statistics-state reset</span> starts over instead. Missing state for a saved window is fatal; it is never silently zeroed.</li>
 <li>A hash mismatch is fatal, naming the window and the first differing property.</li>
 <li>A different MPI rank count is permitted, because statistics payloads use the same natural ordering Eulerian payloads do.</li>
 </ul>
@@ -402,7 +405,7 @@ k = \tfrac{1}{2}\left(R_{xx}+R_{yy}+R_{zz}\right),\qquad
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt"><a class="el" href="io_8c.html#ac9d69544081d19b8ca9485e0474645fc" title="Write every window&#39;s accumulator payloads for one block into a bundle.">WriteStatisticsFields</a></span>  </td><td class="markdownTableBodyNone">window state written into a checkpoint bundle  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="io_8c.html#ab4be33e573570be4e7105b3ed0f96452" title="Restore one window&#39;s scalar bookkeeping from a validated manifest.">ReadStatisticsWindowState</a></span>, <span class="tt"><a class="el" href="io_8h.html#aac1068f81eb67df7914c56b3ab838d2b" title="Restores field-statistics window state and accumulators from a checkpoint.">RestoreFieldStatisticsState</a></span>  </td><td class="markdownTableBodyNone">window state read back on continuation  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="io_8c.html#ab4be33e573570be4e7105b3ed0f96452" title="Restore one window&#39;s scalar bookkeeping from a validated manifest; window is its index in the checkpo...">ReadStatisticsWindowState</a></span>, <span class="tt"><a class="el" href="io_8h.html#aac1068f81eb67df7914c56b3ab838d2b" title="Restores field-statistics window state and accumulators from a checkpoint.">RestoreFieldStatisticsState</a></span>  </td><td class="markdownTableBodyNone">window state read back on continuation  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt"><a class="el" href="postprocessor_8h.html#aac80a415d58365fb1d3f5d8702a4d970" title="Derives and writes field statistics for the windows a recipe requests.">FieldStatisticsPipeline</a></span>  </td><td class="markdownTableBodyNone">per-step derivation and output during post-processing  </td></tr>
 </table>
@@ -456,7 +459,7 @@ k = \tfrac{1}{2}\left(R_{xx}+R_{yy}+R_{zz}\right),\qquad
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Control resolution, malformed configuration, console cadence independence  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="test__statistics__config_8c.html" title="C unit tests for field-statistics control ingress.">tests/c/test_statistics_config.c</a></span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Checkpoint round trip, continuation guards, payload validation, absence when disabled  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="test__io_8c.html" title="C unit tests for I/O helpers, parsers, and startup-banner output.">tests/c/test_io.c</a></span>  </td></tr>
+<td class="markdownTableBodyNone">Checkpoint round trip, continuation guards, payload validation, absence when disabled, restore by window name  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="test__io_8c.html" title="C unit tests for I/O helpers, parsers, and startup-banner output.">tests/c/test_io.c</a></span>  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Console snapshot gate and content, silence when disabled, startup banner in every state  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="test__logging_8c.html" title="C unit tests for runtime log-level, allow-list, conversion, and profiling helpers.">tests/c/test_logging.c</a></span>  </td></tr>
 <tr class="markdownTableRowEven">
