@@ -112,6 +112,6 @@ var searchData=
   ['owner_20guess_20diagonal_109',['c978fcf6-owner-guess-diagonal',['../md_docs_2changelog_8d_2c978fcf6-owner-guess-diagonal.html',1,'']]],
   ['owner_20lookup_110',['1d983d2-wrap-one-handoff-owner-lookup',['../md_docs_2changelog_8d_21d983d2-wrap-one-handoff-owner-lookup.html',1,'']]],
   ['owner_20lookup_20process_20grid_111',['a6ce850-owner-lookup-process-grid',['../md_docs_2changelog_8d_2a6ce850-owner-lookup-process-grid.html',1,'']]],
-  ['ownership_112',['41ec5da-mg-balanced-ownership',['../md_docs_2changelog_8d_241ec5da-mg-balanced-ownership.html',1,'']]],
+  ['ownership_112',['ownership',['../md_docs_2changelog_8d_241ec5da-mg-balanced-ownership.html',1,'41ec5da-mg-balanced-ownership'],['../md_docs_2changelog_8d_27779a702-face-layer-ownership.html',1,'7779a702-face-layer-ownership']]],
   ['ownership_20note_113',['4f7700c7-ownership-note',['../md_docs_2changelog_8d_24f7700c7-ownership-note.html',1,'']]]
 ];

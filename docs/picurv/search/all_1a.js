@@ -188,7 +188,7 @@ var searchData=
   ['owner_20guess_20diagonal_185',['c978fcf6-owner-guess-diagonal',['../md_docs_2changelog_8d_2c978fcf6-owner-guess-diagonal.html',1,'']]],
   ['owner_20lookup_186',['1d983d2-wrap-one-handoff-owner-lookup',['../md_docs_2changelog_8d_21d983d2-wrap-one-handoff-owner-lookup.html',1,'']]],
   ['owner_20lookup_20process_20grid_187',['a6ce850-owner-lookup-process-grid',['../md_docs_2changelog_8d_2a6ce850-owner-lookup-process-grid.html',1,'']]],
-  ['ownership_188',['41ec5da-mg-balanced-ownership',['../md_docs_2changelog_8d_241ec5da-mg-balanced-ownership.html',1,'']]],
+  ['ownership_188',['ownership',['../md_docs_2changelog_8d_241ec5da-mg-balanced-ownership.html',1,'41ec5da-mg-balanced-ownership'],['../md_docs_2changelog_8d_27779a702-face-layer-ownership.html',1,'7779a702-face-layer-ownership']]],
   ['ownership_20note_189',['4f7700c7-ownership-note',['../md_docs_2changelog_8d_24f7700c7-ownership-note.html',1,'']]],
   ['owns_5fpreconditioning_5fmatrix_190',['owns_preconditioning_matrix',['../momentum__newton__krylov_8c.html#ac1156048b3cf49a7f74429d961a1d9b4',1,'MomentumPreconditionerEngine']]],
   ['ownsstoredpoint_191',['OwnsStoredPoint',['../test__momentum__newton__krylov_8c.html#a5133d10dd265eff6618e6e9d9b016ee6',1,'test_momentum_newton_krylov.c']]]
