@@ -1,11 +1,9 @@
 var searchData=
 [
-  ['particle_0',['Particle',['../variables_8h.html#a66bfd95d079f42b875c552d61987238d',1,'variables.h']]],
-  ['particlefieldplan_1',['ParticleFieldPlan',['../ParticleInitialConditions_8h.html#af648290a791da9d599a930c9708a6afd',1,'ParticleInitialConditions.h']]],
-  ['picurvexpression_2',['PicurvExpression',['../expression_8h.html#a9ef1f522cab8338d39898507c71d655a',1,'expression.h']]],
-  ['picurvtestcase_3',['PicurvTestCase',['../test__support_8h.html#a4c26500d8fea83aae4acf7e0d99c242d',1,'test_support.h']]],
-  ['picurvtestfn_4',['PicurvTestFn',['../test__support_8h.html#a39f5dd5801ad627f15b81c7f8cb7c4be',1,'test_support.h']]],
-  ['picurvwindow_5',['PicurvWindow',['../statistics__window_8h.html#a2f48ded1ecfe42151b06caf9664b029e',1,'statistics_window.h']]],
-  ['picurvwindowstorage_6',['PicurvWindowStorage',['../statistics__accumulator_8h.html#aa0bbc168d08b3ce6e83d1c1f7997833d',1,'statistics_accumulator.h']]],
-  ['postprocessparams_7',['PostProcessParams',['../variables_8h.html#af47a6e5cf573a90ea9481773ec119f0b',1,'variables.h']]]
+  ['scalingctx_0',['ScalingCtx',['../variables_8h.html#a9047d2cf27848731712703164586b3ca',1,'variables.h']]],
+  ['searchmetricsstate_1',['SearchMetricsState',['../variables_8h.html#afa8daa57f59bfdf65a0646f1c448a811',1,'variables.h']]],
+  ['simctx_2',['SimCtx',['../variables_8h.html#a74fd530dc4655170098467d1d4d5cbb3',1,'variables.h']]],
+  ['solutionconvergencedeterministicpass1_3',['SolutionConvergenceDeterministicPass1',['../logging_8c.html#a087c3edca6ddc5f66a270b27a1f4c09d',1,'logging.c']]],
+  ['solutionconvergencedeterministicpass2_4',['SolutionConvergenceDeterministicPass2',['../logging_8c.html#a233d52ab9adefa330a16ff12481db291',1,'logging.c']]],
+  ['symtensor_5',['SymTensor',['../variables_8h.html#a8cdaf79fb5a9e4415afe99e38daf614e',1,'variables.h']]]
 ];

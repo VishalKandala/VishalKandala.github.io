@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['outletbackflowrecord_0',['OutletBackflowRecord',['../BC__Handlers_8h.html#a958abb0d6898ac9680d37c403c9165f6',1,'BC_Handlers.h']]]
+  ['rankcellinfo_0',['RankCellInfo',['../variables_8h.html#ab70965b70916c19e61deb4ff9061148e',1,'variables.h']]],
+  ['rankneighbors_1',['RankNeighbors',['../variables_8h.html#a3f15d7dc17333561196f2b63274b21ff',1,'variables.h']]]
 ];

@@ -38,8 +38,5 @@ var searchData=
   ['bulk_35',['bulk',['../expression_8h.html#a1b33f0e8f63c34ae31d8daac92ffb995',1,'PicurvVelocitySource']]],
   ['bulk_5fis_5fflow_5frate_36',['bulk_is_flow_rate',['../expression_8h.html#aee6fff00ba8da59ef1a2deda46a5c65b',1,'PicurvVelocitySource']]],
   ['bulk_5ftime_5fdependent_37',['bulk_time_dependent',['../expression_8h.html#a2f061c1dad4dfa8441c5427d90323e03',1,'PicurvVelocitySource']]],
-  ['bulkvelocitycorrection_38',['bulkVelocityCorrection',['../variables_8h.html#a595ab2d9e5cc108efaf9c2e98da7145d',1,'SimCtx']]],
-  ['bvel_5fu_39',['Bvel_u',['../variables_8h.html#ac9b6c27c030c67d3e48c217b3176f64f',1,'IBMNodes']]],
-  ['bvel_5fv_40',['Bvel_v',['../variables_8h.html#a253e535c1ae16fb8fb70e93ef374dc51',1,'IBMNodes']]],
-  ['bvel_5fw_41',['Bvel_w',['../variables_8h.html#ae1905f667c0938afad233db51f283bf7',1,'IBMNodes']]]
+  ['bulkvelocitycorrection_38',['bulkVelocityCorrection',['../variables_8h.html#a595ab2d9e5cc108efaf9c2e98da7145d',1,'SimCtx']]]
 ];

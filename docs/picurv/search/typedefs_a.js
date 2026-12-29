@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['rankcellinfo_0',['RankCellInfo',['../variables_8h.html#ab70965b70916c19e61deb4ff9061148e',1,'variables.h']]],
-  ['rankneighbors_1',['RankNeighbors',['../variables_8h.html#a3f15d7dc17333561196f2b63274b21ff',1,'variables.h']]]
+  ['userctx_0',['UserCtx',['../variables_8h.html#a8af80dea40db36357149fbf3f19bdb1e',1,'variables.h']]],
+  ['usermg_1',['UserMG',['../variables_8h.html#a4fbd51eff54ceced404bfcd85622fdeb',1,'variables.h']]]
 ];

@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['node_0',['node',['../variables_8h.html#structnode',1,'']]]
+  ['outletbackflowrecord_0',['OutletBackflowRecord',['../BC__Handlers_8h.html#structOutletBackflowRecord',1,'']]],
+  ['outletconservationdata_1',['OutletConservationData',['../BC__Handlers_8c.html#structOutletConservationData',1,'']]]
 ];

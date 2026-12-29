@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['lesconfig_0',['LESConfig',['../variables_8h.html#a792996bea6849d24c17230730d72bf20',1,'variables.h']]],
-  ['lesdiagnosticsstate_1',['LESDiagnosticsState',['../variables_8h.html#a94109d0c76a320840460a86d8425b0f3',1,'variables.h']]],
-  ['list_2',['List',['../variables_8h.html#aa89b8bc105d9a09d4e7c06e8b34078a7',1,'variables.h']]]
+  ['mgctx_0',['MGCtx',['../variables_8h.html#ab026875e0ebe17a1230d314a22f81a3b',1,'variables.h']]],
+  ['migrationinfo_1',['MigrationInfo',['../variables_8h.html#acf4646d5bc6be3696d3cf898d91293dc',1,'variables.h']]],
+  ['momentumnewtonkrylovcontext_2',['MomentumNewtonKrylovContext',['../momentum__newton__krylov_8c.html#aec1906289d863dbdd71ac1f5975282fe',1,'momentum_newton_krylov.c']]]
 ];
