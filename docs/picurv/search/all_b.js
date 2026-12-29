@@ -102,7 +102,7 @@ var searchData=
   ['_5fgit_5foutput_99',['_git_output',['../namespacepicurv__cli_1_1core.html#abdd4565166155bf69d4981e294372afe',1,'picurv_cli::core']]],
   ['_5fgit_5fprovenance_100',['_git_provenance',['../namespacepicurv__cli_1_1storage_1_1compatibility.html#a21bcb9241a53fd06622bd5b134388480',1,'picurv_cli::storage::compatibility']]],
   ['_5fhas_5fspecific_5fdescription_101',['_has_specific_description',['../namespaceaudit__function__docs.html#adfa8e92b06e204430a7a117bb72416dc',1,'audit_function_docs']]],
-  ['_5fhuman_5fbytes_102',['_human_bytes',['../namespacepicurv__cli_1_1storage_1_1models.html#a2cd95342d62fa37ca6dfce9526060114',1,'picurv_cli::storage::models']]],
+  ['_5fhuman_5fbytes_102',['_human_bytes',['../namespacepicurv__cli_1_1core.html#a856c6bd004c11b0deb50bdecc3a446f2',1,'picurv_cli.core._human_bytes'],['../namespacepicurv__cli_1_1storage_1_1models.html#a2cd95342d62fa37ca6dfce9526060114',1,'picurv_cli.storage.models._human_bytes()']]],
   ['_5fignoredirs_103',['_ignoredirs',['../classpython__coverage__gate_1_1PathAwareIgnore.html#a87cec167d2943f0d9d1f53c6f42f66a8',1,'python_coverage_gate::PathAwareIgnore']]],
   ['_5findex_5fcode_104',['_index_code',['../namespacepicurv__cli_1_1petsc__binary.html#aa672b4848d4cd181e861f52054bc901a',1,'picurv_cli::petsc_binary']]],
   ['_5finventory_5ffingerprint_105',['_inventory_fingerprint',['../namespacepicurv__cli_1_1storage_1_1inventory.html#aa073f0c00ad6fe9fb8c0c3dbd8aa3278',1,'picurv_cli::storage::inventory']]],

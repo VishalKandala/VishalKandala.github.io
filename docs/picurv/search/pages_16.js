@@ -105,10 +105,11 @@ var searchData=
   ['lookup_20process_20grid_102',['a6ce850-owner-lookup-process-grid',['../md_docs_2changelog_8d_2a6ce850-owner-lookup-process-grid.html',1,'']]],
   ['loop_20advancesimulation_103',['5. Timestep Loop (&lt;span class=&quot;tt&quot;&gt;AdvanceSimulation&lt;/span&gt;)',['../46_C_Runtime_Execution_Map.html#p46_loop_sec',1,'']]],
   ['loop_20bound_20details_104',['Loop Bound Details',['../grid_8h.html#loop_bounds',1,'']]],
-  ['loose_20ends_105',['2e888970-source-loose-ends',['../md_docs_2changelog_8d_22e888970-source-loose-ends.html',1,'']]],
-  ['loss_106',['4.6 Recovering From Complete Local Loss',['../61_Storage_Management_Guide.html#p61_recover_workspace',1,'']]],
-  ['loss_20and_20exit_20counters_107',['4.4 Loss and Exit Counters',['../53_Search_Robustness_Metrics_Reference.html#p53_definitions_legacy',1,'']]],
-  ['lost_20or_20behave_20oddly_108',['4. Particles Are Lost or Behave Oddly',['../67_Troubleshooting.html#p67_particles_sec',1,'']]],
-  ['low_20priority_20fixes_109',['Maintenance Backlog and Low-Priority Fixes',['../29_Maintenance_Backlog.html',1,'43_Developer_Portal_Index']]],
-  ['lt_20code_20gt_110',['1. Structured Validation Errors (ERROR &amp;lt;CODE&amp;gt;)',['../39_Common_Fatal_Errors.html#p39_structured_sec',1,'']]]
+  ['loops_105',['0e0c48f3-face-element-loops',['../md_docs_2changelog_8d_20e0c48f3-face-element-loops.html',1,'']]],
+  ['loose_20ends_106',['2e888970-source-loose-ends',['../md_docs_2changelog_8d_22e888970-source-loose-ends.html',1,'']]],
+  ['loss_107',['4.6 Recovering From Complete Local Loss',['../61_Storage_Management_Guide.html#p61_recover_workspace',1,'']]],
+  ['loss_20and_20exit_20counters_108',['4.4 Loss and Exit Counters',['../53_Search_Robustness_Metrics_Reference.html#p53_definitions_legacy',1,'']]],
+  ['lost_20or_20behave_20oddly_109',['4. Particles Are Lost or Behave Oddly',['../67_Troubleshooting.html#p67_particles_sec',1,'']]],
+  ['low_20priority_20fixes_110',['Maintenance Backlog and Low-Priority Fixes',['../29_Maintenance_Backlog.html',1,'43_Developer_Portal_Index']]],
+  ['lt_20code_20gt_111',['1. Structured Validation Errors (ERROR &amp;lt;CODE&amp;gt;)',['../39_Common_Fatal_Errors.html#p39_structured_sec',1,'']]]
 ];

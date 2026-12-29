@@ -26,5 +26,6 @@ var searchData=
   ['0c7b543_2dinit_2druns_2ddir_2diem_2draw_2doutput_2emd_23',['0c7b543-init-runs-dir-iem-raw-output.md',['../0c7b543-init-runs-dir-iem-raw-output_8md.html',1,'']]],
   ['0cc45021_2dghost_2dupdate_2dpoisoning_2emd_24',['0cc45021-ghost-update-poisoning.md',['../0cc45021-ghost-update-poisoning_8md.html',1,'']]],
   ['0d34592_2dpoisson_2drewrite_2emd_25',['0d34592-poisson-rewrite.md',['../0d34592-poisson-rewrite_8md.html',1,'']]],
-  ['0e4e1af0_2dspecialised_2dface_2dkernels_2emd_26',['0e4e1af0-specialised-face-kernels.md',['../0e4e1af0-specialised-face-kernels_8md.html',1,'']]]
+  ['0e0c48f3_2dface_2delement_2dloops_2emd_26',['0e0c48f3-face-element-loops.md',['../0e0c48f3-face-element-loops_8md.html',1,'']]],
+  ['0e4e1af0_2dspecialised_2dface_2dkernels_2emd_27',['0e4e1af0-specialised-face-kernels.md',['../0e4e1af0-specialised-face-kernels_8md.html',1,'']]]
 ];

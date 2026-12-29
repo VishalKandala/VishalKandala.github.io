@@ -24,5 +24,6 @@ var searchData=
   ['0c7b543_20init_20runs_20dir_20iem_20raw_20output_21',['0c7b543-init-runs-dir-iem-raw-output',['../md_docs_2changelog_8d_20c7b543-init-runs-dir-iem-raw-output.html',1,'']]],
   ['0cc45021_20ghost_20update_20poisoning_22',['0cc45021-ghost-update-poisoning',['../md_docs_2changelog_8d_20cc45021-ghost-update-poisoning.html',1,'']]],
   ['0d34592_20poisson_20rewrite_23',['0d34592-poisson-rewrite',['../md_docs_2changelog_8d_20d34592-poisson-rewrite.html',1,'']]],
-  ['0e4e1af0_20specialised_20face_20kernels_24',['0e4e1af0-specialised-face-kernels',['../md_docs_2changelog_8d_20e4e1af0-specialised-face-kernels.html',1,'']]]
+  ['0e0c48f3_20face_20element_20loops_24',['0e0c48f3-face-element-loops',['../md_docs_2changelog_8d_20e0c48f3-face-element-loops.html',1,'']]],
+  ['0e4e1af0_20specialised_20face_20kernels_25',['0e4e1af0-specialised-face-kernels',['../md_docs_2changelog_8d_20e4e1af0-specialised-face-kernels.html',1,'']]]
 ];

@@ -1099,7 +1099,7 @@ Here is the caller graph for this function:</div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="grid_8h_ae20294342c1bda360ea6596a1d563b90_cgraph.svg" width="100%" height="368"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="grid_8h_ae20294342c1bda360ea6596a1d563b90_cgraph.svg" width="100%" height="406"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -1174,7 +1174,7 @@ Here is the caller graph for this function:</div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="grid_8h_a0eac22a558787f63ab150626c7167eb1_cgraph.svg" width="100%" height="368"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="grid_8h_a0eac22a558787f63ab150626c7167eb1_cgraph.svg" width="100%" height="406"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -1338,399 +1338,124 @@ Incorrect face_id values will result in zero contribution from all ranks</dd></d
 </div><!-- fragment --></dd></dl>
 <p>Calculates the geometric center and total area of a specified boundary face.</p>
 <p>Full API contract (arguments, ownership, side effects) is documented with the header declaration in <span class="tt"><a class="el" href="grid_8h.html" title="Public interface for grid, solver, and metric setup routines.">include/grid.h</a></span>. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#a88c33dce12bae2e53bd7370f57548a76" title="Calculates the geometric center and total area of a specified boundary face.">CalculateFaceCenterAndArea()</a> </dd></dl>
-<p>&lt; Local sum of (x,y,z) coordinates</p>
-<p>&lt; Local sum of face area magnitudes</p>
-<p>&lt; Local count of nodes</p>
-<p>&lt; Global sum of coordinates</p>
-<p>&lt; Global sum of areas</p>
-<p>&lt; Global count of nodes</p>
-<p>&lt; i-range: [xs, xe)</p>
-<p>&lt; j-range: [ys, ye)</p>
-<p>&lt; k-range: [zs, ze)</p>
-<p>&lt; Physical domain size in i (exclude dummy)</p>
-<p>&lt; Physical domain size in j (exclude dummy)</p>
-<p>&lt; Physical domain size in k (exclude dummy)</p>
-<p>&lt; Start at 1 if on -Xi boundary</p>
-<p>&lt; End at mx-1 if on +Xi boundary</p>
-<p>&lt; Start at 1 if on -Eta boundary</p>
-<p>&lt; End at my-1 if on +Eta boundary</p>
-<p>&lt; Start at 1 if on -Zeta boundary</p>
-<p>&lt; End at mz-1 if on +Zeta boundary</p>
-<p>&lt; Exclude dummy at i=mx-1 (e.g., i=25)</p>
-<p>&lt; Exclude dummy at j=my-1 (e.g., j=25)</p>
-<p>&lt; Exclude dummy at k=mz-1 (e.g., k=97)</p>
-<p>&lt; Local ghosted coordinate vector</p>
-<p>&lt; Nodal coordinates [k][j][i]</p>
-<p>&lt; <a class="el" href="variables_8h.html#ad3fc1d97a3c41ea9d58d0ab14f75294f" title="Enumerates the six faces of a cubic cell for distance calculations.">Face</a> metric tensors [k][j][i]</p>
-<p>&lt; <a class="el" href="variables_8h.html#structCell" title="Defines the vertices of a single hexahedral grid cell.">Cell</a> blanking field [k][j][i] (shifted +1)</p>
 
 <p class="definition">Definition at line <a class="el" href="grid_8c_source.html#l01211">1211</a> of file <a class="el" href="grid_8c_source.html">grid.c</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno"> 1213</span>{</div>
-<div class="line"><span class="lineno"> 1214</span>    PetscErrorCode ierr;</div>
-<div class="line"><span class="lineno"> 1215</span>    DMDALocalInfo  info;</div>
-<div class="line"><span class="lineno"> 1216</span>    </div>
-<div class="line"><span class="lineno"> 1217</span>    <span class="comment">// ========================================================================</span></div>
-<div class="line"><span class="lineno"> 1218</span>    <span class="comment">// Local accumulators for this rank&#39;s contribution</span></div>
-<div class="line"><span class="lineno"> 1219</span>    <span class="comment">// ========================================================================</span></div>
-<div class="line"><span class="lineno"> 1220</span>    PetscReal      local_sum[3] = {0.0, 0.0, 0.0};  <span class="comment">///&lt; Local sum of (x,y,z) coordinates</span></div>
-<div class="line"><span class="lineno"> 1221</span>    PetscReal      localAreaSum = 0.0;               <span class="comment">///&lt; Local sum of face area magnitudes</span></div>
-<div class="line"><span class="lineno"> 1222</span>    PetscCount     local_n_points = 0;               <span class="comment">///&lt; Local count of nodes</span></div>
-<div class="line"><span class="lineno"> 1223</span>    </div>
-<div class="line"><span class="lineno"> 1224</span>    <span class="comment">// ========================================================================</span></div>
-<div class="line"><span class="lineno"> 1225</span>    <span class="comment">// Global accumulators after MPI reduction</span></div>
-<div class="line"><span class="lineno"> 1226</span>    <span class="comment">// ========================================================================</span></div>
-<div class="line"><span class="lineno"> 1227</span>    PetscReal      global_sum[3] = {0.0, 0.0, 0.0};  <span class="comment">///&lt; Global sum of coordinates</span></div>
-<div class="line"><span class="lineno"> 1228</span>    PetscReal      globalAreaSum = 0.0;              <span class="comment">///&lt; Global sum of areas</span></div>
-<div class="line"><span class="lineno"> 1229</span>    PetscCount     global_n_points = 0;              <span class="comment">///&lt; Global count of nodes</span></div>
-<div class="line"><span class="lineno"> 1230</span>    </div>
-<div class="line"><span class="lineno"> 1231</span>    <span class="comment">// ========================================================================</span></div>
-<div class="line"><span class="lineno"> 1232</span>    <span class="comment">// Grid information and array pointers</span></div>
-<div class="line"><span class="lineno"> 1233</span>    <span class="comment">// ========================================================================</span></div>
-<div class="line"><span class="lineno"> 1234</span>    info = user-&gt;<a class="code hl_variable" href="variables_8h.html#acd99423029a666652ee1f5bf573619bc">info</a>;</div>
-<div class="line"><span class="lineno"> 1235</span>    </div>
-<div class="line"><span class="lineno"> 1236</span>    <span class="comment">// Rank&#39;s owned range in global indices</span></div>
-<div class="line"><span class="lineno"> 1237</span>    PetscInt       xs = info.xs, xe = info.xs + info.xm;  <span class="comment">///&lt; i-range: [xs, xe)</span></div>
-<div class="line"><span class="lineno"> 1238</span>    PetscInt       ys = info.ys, ye = info.ys + info.ym;  <span class="comment">///&lt; j-range: [ys, ye)</span></div>
-<div class="line"><span class="lineno"> 1239</span>    PetscInt       zs = info.zs, ze = info.zs + info.zm;  <span class="comment">///&lt; k-range: [zs, ze)</span></div>
-<div class="line"><span class="lineno"> 1240</span>    </div>
-<div class="line"><span class="lineno"> 1241</span>    <span class="comment">// Global domain dimensions (total allocated, includes dummy at end)</span></div>
-<div class="line"><span class="lineno"> 1242</span>    PetscInt       mx = info.mx, my = info.my, mz = info.mz;</div>
-<div class="line"><span class="lineno"> 1243</span>    PetscInt       IM = user-&gt;<a class="code hl_variable" href="variables_8h.html#ad1904cdee33ebeffba809c883f7e9641">IM</a>;  <span class="comment">///&lt; Physical domain size in i (exclude dummy)</span></div>
-<div class="line"><span class="lineno"> 1244</span>    PetscInt       JM = user-&gt;<a class="code hl_variable" href="variables_8h.html#aa55a2a246e904b3569075eb4de0092a6">JM</a>;  <span class="comment">///&lt; Physical domain size in j (exclude dummy)</span></div>
-<div class="line"><span class="lineno"> 1245</span>    PetscInt       KM = user-&gt;<a class="code hl_variable" href="variables_8h.html#a3f5ec0e4536c9ccaa3d663f14d47f904">KM</a>;  <span class="comment">///&lt; Physical domain size in k (exclude dummy)</span></div>
-<div class="line"><span class="lineno"> 1246</span> </div>
-<div class="line"><span class="lineno"> 1247</span>    <span class="comment">// ========================================================================</span></div>
-<div class="line"><span class="lineno"> 1248</span>    <span class="comment">// Interior loop bounds (adjusted to avoid ghost/boundary cells)</span></div>
-<div class="line"><span class="lineno"> 1249</span>    <span class="comment">// These are used for nvert checks where we need valid cell indices</span></div>
-<div class="line"><span class="lineno"> 1250</span>    <span class="comment">// ========================================================================</span></div>
-<div class="line"><span class="lineno"> 1251</span>    PetscInt lxs = xs; <span class="keywordflow">if</span>(xs == 0)  lxs = xs + 1;   <span class="comment">///&lt; Start at 1 if on -Xi boundary</span></div>
-<div class="line"><span class="lineno"> 1252</span>    PetscInt lxe = xe; <span class="keywordflow">if</span>(xe == mx) lxe = xe - 1;   <span class="comment">///&lt; End at mx-1 if on +Xi boundary</span></div>
-<div class="line"><span class="lineno"> 1253</span>    PetscInt lys = ys; <span class="keywordflow">if</span>(ys == 0)  lys = ys + 1;   <span class="comment">///&lt; Start at 1 if on -Eta boundary</span></div>
-<div class="line"><span class="lineno"> 1254</span>    PetscInt lye = ye; <span class="keywordflow">if</span>(ye == my) lye = ye - 1;   <span class="comment">///&lt; End at my-1 if on +Eta boundary</span></div>
-<div class="line"><span class="lineno"> 1255</span>    PetscInt lzs = zs; <span class="keywordflow">if</span>(zs == 0)  lzs = zs + 1;   <span class="comment">///&lt; Start at 1 if on -Zeta boundary</span></div>
-<div class="line"><span class="lineno"> 1256</span>    PetscInt lze = ze; <span class="keywordflow">if</span>(ze == mz) lze = ze - 1;   <span class="comment">///&lt; End at mz-1 if on +Zeta boundary</span></div>
-<div class="line"><span class="lineno"> 1257</span> </div>
-<div class="line"><span class="lineno"> 1258</span>    <span class="comment">// ========================================================================</span></div>
-<div class="line"><span class="lineno"> 1259</span>    <span class="comment">// Physical node bounds (exclude dummy indices at mx-1, my-1, mz-1)</span></div>
-<div class="line"><span class="lineno"> 1260</span>    <span class="comment">// These are used for coordinate loops where we want ALL physical nodes</span></div>
-<div class="line"><span class="lineno"> 1261</span>    <span class="comment">// ========================================================================</span></div>
-<div class="line"><span class="lineno"> 1262</span>    PetscInt i_max = (xe == mx) ? mx - 1 : xe;  <span class="comment">///&lt; Exclude dummy at i=mx-1 (e.g., i=25)</span></div>
-<div class="line"><span class="lineno"> 1263</span>    PetscInt j_max = (ye == my) ? my - 1 : ye;  <span class="comment">///&lt; Exclude dummy at j=my-1 (e.g., j=25)</span></div>
-<div class="line"><span class="lineno"> 1264</span>    PetscInt k_max = (ze == mz) ? mz - 1 : ze;  <span class="comment">///&lt; Exclude dummy at k=mz-1 (e.g., k=97)</span></div>
-<div class="line"><span class="lineno"> 1265</span> </div>
-<div class="line"><span class="lineno"> 1266</span>    <span class="comment">// ========================================================================</span></div>
-<div class="line"><span class="lineno"> 1267</span>    <span class="comment">// Array pointers for field access</span></div>
-<div class="line"><span class="lineno"> 1268</span>    <span class="comment">// ========================================================================</span></div>
-<div class="line"><span class="lineno"> 1269</span>    Vec            lCoor;                       <span class="comment">///&lt; Local ghosted coordinate vector</span></div>
-<div class="line"><span class="lineno"> 1270</span>    <a class="code hl_struct" href="variables_8h.html#structCmpnts">Cmpnts</a>         ***coor;                    <span class="comment">///&lt; Nodal coordinates [k][j][i]</span></div>
-<div class="line"><span class="lineno"> 1271</span>    <a class="code hl_struct" href="variables_8h.html#structCmpnts">Cmpnts</a>         ***csi, ***eta, ***zet;    <span class="comment">///&lt; Face metric tensors [k][j][i]</span></div>
-<div class="line"><span class="lineno"> 1272</span>    PetscReal      ***nvert;                   <span class="comment">///&lt; Cell blanking field [k][j][i] (shifted +1)</span></div>
-<div class="line"><span class="lineno"> 1273</span> </div>
-<div class="line"><span class="lineno"> 1274</span>    PetscFunctionBeginUser;</div>
-<div class="line"><span class="lineno"> 1275</span>    <a class="code hl_define" href="logging_8h.html#ace99f3e207ccb2e46e9b782f9e57732e">PROFILE_FUNCTION_BEGIN</a>;</div>
-<div class="line"><span class="lineno"> 1276</span> </div>
-<div class="line"><span class="lineno"> 1277</span>    <span class="comment">// ========================================================================</span></div>
-<div class="line"><span class="lineno"> 1278</span>    <span class="comment">// Step 1: Check if this rank owns the specified boundary face</span></div>
-<div class="line"><span class="lineno"> 1279</span>    <span class="comment">// ========================================================================</span></div>
-<div class="line"><span class="lineno"> 1280</span>    PetscBool owns_face = PETSC_FALSE;</div>
-<div class="line"><span class="lineno"> 1281</span>    ierr = <a class="code hl_function" href="Boundaries_8h.html#ad0cdc2301acd877465d3dca547721f8d">CanRankServiceFace</a>(&amp;info,IM,JM,KM,face_id,&amp;owns_face); CHKERRQ(ierr);</div>
-<div class="line"><span class="lineno"> 1282</span>    <span class="keywordflow">if</span>(owns_face){    </div>
-<div class="line"><span class="lineno"> 1283</span>        <span class="comment">// ========================================================================</span></div>
-<div class="line"><span class="lineno"> 1284</span>        <span class="comment">// Step 2: Get read-only array access for all required fields</span></div>
-<div class="line"><span class="lineno"> 1285</span>        <span class="comment">// ========================================================================</span></div>
-<div class="line"><span class="lineno"> 1286</span>        lCoor = user-&gt;<a class="code hl_variable" href="variables_8h.html#abb9af1a31369fa7be8d8243eb66b8d70">lCoor</a>;</div>
-<div class="line"><span class="lineno"> 1287</span>        ierr = DMDAVecGetArrayRead(user-&gt;<a class="code hl_variable" href="variables_8h.html#a69966d928601d61d4f526636f84396c5">fda</a>, lCoor, &amp;coor); CHKERRQ(ierr);</div>
-<div class="line"><span class="lineno"> 1288</span>        ierr = DMDAVecGetArrayRead(user-&gt;<a class="code hl_variable" href="variables_8h.html#af031acb43b014d5ac788aa9003491e75">da</a>, user-&gt;<a class="code hl_variable" href="variables_8h.html#a2f213dcdaf9617bfb44e4f22857f2e56">lNvert</a>, &amp;nvert); CHKERRQ(ierr);</div>
-<div class="line"><span class="lineno"> 1289</span>        ierr = DMDAVecGetArrayRead(user-&gt;<a class="code hl_variable" href="variables_8h.html#a69966d928601d61d4f526636f84396c5">fda</a>, user-&gt;<a class="code hl_variable" href="variables_8h.html#a9693ebf5c9ea601d5ebaf6d24cc60721">lCsi</a>, &amp;csi); CHKERRQ(ierr);</div>
-<div class="line"><span class="lineno"> 1290</span>        ierr = DMDAVecGetArrayRead(user-&gt;<a class="code hl_variable" href="variables_8h.html#a69966d928601d61d4f526636f84396c5">fda</a>, user-&gt;<a class="code hl_variable" href="variables_8h.html#ad4296b10d8eb7b065165582f5cc85897">lEta</a>, &amp;eta); CHKERRQ(ierr);</div>
-<div class="line"><span class="lineno"> 1291</span>        ierr = DMDAVecGetArrayRead(user-&gt;<a class="code hl_variable" href="variables_8h.html#a69966d928601d61d4f526636f84396c5">fda</a>, user-&gt;<a class="code hl_variable" href="variables_8h.html#a414751d7a391a78834cdce87b52a066f">lZet</a>, &amp;zet); CHKERRQ(ierr);</div>
-<div class="line"><span class="lineno"> 1292</span> </div>
-<div class="line"><span class="lineno"> 1293</span>        <span class="comment">// ========================================================================</span></div>
-<div class="line"><span class="lineno"> 1294</span>        <span class="comment">// Step 3: Loop over the specified face and accumulate center and area</span></div>
-<div class="line"><span class="lineno"> 1295</span>        <span class="comment">// ========================================================================</span></div>
-<div class="line"><span class="lineno"> 1296</span>        <span class="keywordflow">switch</span> (face_id) {</div>
-<div class="line"><span class="lineno"> 1297</span>            </div>
-<div class="line"><span class="lineno"> 1298</span>            <span class="comment">// ====================================================================</span></div>
-<div class="line"><span class="lineno"> 1299</span>            <span class="comment">// BC_FACE_NEG_X: Face at i=0 (bottom boundary in i-direction)</span></div>
-<div class="line"><span class="lineno"> 1300</span>            <span class="comment">// ====================================================================</span></div>
-<div class="line"><span class="lineno"> 1301</span>            <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="variables_8h.html#afc4c17936462d8236c21005c4cf6bbafa19d65b9e7835046cd7e2ca88cc7cb611">BC_FACE_NEG_X</a>:</div>
-<div class="line"><span class="lineno"> 1302</span>                <span class="keywordflow">if</span> (xs == 0) {</div>
-<div class="line"><span class="lineno"> 1303</span>                    PetscInt i = 0;  <span class="comment">// Face is at node index i=0</span></div>
-<div class="line"><span class="lineno"> 1304</span>                    </div>
-<div class="line"><span class="lineno"> 1305</span>                    <span class="comment">// ---- Part 1: Center calculation (ALL physical nodes) ----</span></div>
-<div class="line"><span class="lineno"> 1306</span>                    <span class="comment">// Loop over ALL physical nodes on this face</span></div>
-<div class="line"><span class="lineno"> 1307</span>                    <span class="comment">// For my=26, mz=98: j∈[0,24], k∈[0,96] → 25×97 = 2,425 nodes</span></div>
-<div class="line"><span class="lineno"> 1308</span>                    <span class="keywordflow">for</span> (PetscInt k = zs; k &lt; k_max; k++) {</div>
-<div class="line"><span class="lineno"> 1309</span>                        <span class="keywordflow">for</span> (PetscInt j = ys; j &lt; j_max; j++) {</div>
-<div class="line"><span class="lineno"> 1310</span>                            <span class="comment">// Accumulate coordinates at node [k][j][0]</span></div>
-<div class="line"><span class="lineno"> 1311</span>                            local_sum[0] += coor[k][j][i].<a class="code hl_variable" href="variables_8h.html#a718a09fbedf450248eaf7019a980e139">x</a>;</div>
-<div class="line"><span class="lineno"> 1312</span>                            local_sum[1] += coor[k][j][i].<a class="code hl_variable" href="variables_8h.html#ad032e456f7f4b32b9ac0d94be05de204">y</a>;</div>
-<div class="line"><span class="lineno"> 1313</span>                            local_sum[2] += coor[k][j][i].<a class="code hl_variable" href="variables_8h.html#a9f0c002a2c7cde3b6ac843ab9185f4d4">z</a>;</div>
-<div class="line"><span class="lineno"> 1314</span>                            local_n_points++;</div>
-<div class="line"><span class="lineno"> 1315</span>                        }</div>
-<div class="line"><span class="lineno"> 1316</span>                    }</div>
-<div class="line"><span class="lineno"> 1317</span>                    </div>
-<div class="line"><span class="lineno"> 1318</span>                    <span class="comment">// ---- Part 2: Area calculation (INTERIOR cells only) ----</span></div>
-<div class="line"><span class="lineno"> 1319</span>                    <span class="comment">// Loop over interior range where nvert checks are valid</span></div>
-<div class="line"><span class="lineno"> 1320</span>                    <span class="comment">// For my=26, mz=98: j∈[1,24], k∈[1,96] → 24×96 = 2,304 cells</span></div>
-<div class="line"><span class="lineno"> 1321</span>                    <span class="keywordflow">for</span> (PetscInt k = lzs; k &lt; lze; k++) {</div>
-<div class="line"><span class="lineno"> 1322</span>                        <span class="keywordflow">for</span> (PetscInt j = lys; j &lt; lye; j++) {</div>
-<div class="line"><span class="lineno"> 1323</span>                            <span class="comment">// Check if adjacent cell is fluid</span></div>
-<div class="line"><span class="lineno"> 1324</span>                            <span class="comment">// nvert[k][j][i+1] = nvert[k][j][1] checks Cell 0</span></div>
-<div class="line"><span class="lineno"> 1325</span>                            <span class="comment">// (Physical Cell 0 in j-k plane, stored at shifted index [1])</span></div>
-<div class="line"><span class="lineno"> 1326</span>                            <span class="keywordflow">if</span> (nvert[k][j][i+1] &lt; 0.1) {</div>
-<div class="line"><span class="lineno"> 1327</span>                                <span class="comment">// Cell is fluid - add face area contribution</span></div>
-<div class="line"><span class="lineno"> 1328</span>                                <span class="comment">// Face area = magnitude of csi metric at [k][j][0]</span></div>
-<div class="line"><span class="lineno"> 1329</span>                                localAreaSum += sqrt(csi[k][j][i].x * csi[k][j][i].x +</div>
-<div class="line"><span class="lineno"> 1330</span>                                                csi[k][j][i].y * csi[k][j][i].y +</div>
-<div class="line"><span class="lineno"> 1331</span>                                                csi[k][j][i].z * csi[k][j][i].z);</div>
-<div class="line"><span class="lineno"> 1332</span>                            }</div>
-<div class="line"><span class="lineno"> 1333</span>                        }</div>
-<div class="line"><span class="lineno"> 1334</span>                    }</div>
-<div class="line"><span class="lineno"> 1335</span>                }</div>
-<div class="line"><span class="lineno"> 1336</span>                <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno"> 1337</span>                </div>
-<div class="line"><span class="lineno"> 1338</span>            <span class="comment">// ====================================================================</span></div>
-<div class="line"><span class="lineno"> 1339</span>            <span class="comment">// BC_FACE_POS_X: Face at i=IM-1 (top boundary in i-direction)</span></div>
-<div class="line"><span class="lineno"> 1340</span>            <span class="comment">// ====================================================================</span></div>
-<div class="line"><span class="lineno"> 1341</span>            <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="variables_8h.html#afc4c17936462d8236c21005c4cf6bbafabbe50296e7a96e9818fa4d11bcc4443c">BC_FACE_POS_X</a>:</div>
-<div class="line"><span class="lineno"> 1342</span>                <span class="keywordflow">if</span> (xe == mx) {</div>
-<div class="line"><span class="lineno"> 1343</span>                    PetscInt i = mx - 2;  <span class="comment">// Last physical node (e.g., i=24 for mx=26)</span></div>
-<div class="line"><span class="lineno"> 1344</span>                    </div>
-<div class="line"><span class="lineno"> 1345</span>                    <span class="comment">// ---- Part 1: Center calculation (ALL physical nodes) ----</span></div>
-<div class="line"><span class="lineno"> 1346</span>                    <span class="keywordflow">for</span> (PetscInt k = zs; k &lt; k_max; k++) {</div>
-<div class="line"><span class="lineno"> 1347</span>                        <span class="keywordflow">for</span> (PetscInt j = ys; j &lt; j_max; j++) {</div>
-<div class="line"><span class="lineno"> 1348</span>                            local_sum[0] += coor[k][j][i].<a class="code hl_variable" href="variables_8h.html#a718a09fbedf450248eaf7019a980e139">x</a>;</div>
-<div class="line"><span class="lineno"> 1349</span>                            local_sum[1] += coor[k][j][i].<a class="code hl_variable" href="variables_8h.html#ad032e456f7f4b32b9ac0d94be05de204">y</a>;</div>
-<div class="line"><span class="lineno"> 1350</span>                            local_sum[2] += coor[k][j][i].<a class="code hl_variable" href="variables_8h.html#a9f0c002a2c7cde3b6ac843ab9185f4d4">z</a>;</div>
-<div class="line"><span class="lineno"> 1351</span>                            local_n_points++;</div>
-<div class="line"><span class="lineno"> 1352</span>                        }</div>
-<div class="line"><span class="lineno"> 1353</span>                    }</div>
-<div class="line"><span class="lineno"> 1354</span>                    </div>
-<div class="line"><span class="lineno"> 1355</span>                    <span class="comment">// ---- Part 2: Area calculation (INTERIOR cells only) ----</span></div>
-<div class="line"><span class="lineno"> 1356</span>                    <span class="keywordflow">for</span> (PetscInt k = lzs; k &lt; lze; k++) {</div>
-<div class="line"><span class="lineno"> 1357</span>                        <span class="keywordflow">for</span> (PetscInt j = lys; j &lt; lye; j++) {</div>
-<div class="line"><span class="lineno"> 1358</span>                            <span class="comment">// Check if adjacent cell is fluid</span></div>
-<div class="line"><span class="lineno"> 1359</span>                            <span class="comment">// nvert[k][j][i] = nvert[k][j][24] checks last cell (Cell 23)</span></div>
-<div class="line"><span class="lineno"> 1360</span>                            <span class="comment">// (Physical Cell 23, stored at shifted index [24])</span></div>
-<div class="line"><span class="lineno"> 1361</span>                            <span class="keywordflow">if</span> (nvert[k][j][i] &lt; 0.1) {</div>
-<div class="line"><span class="lineno"> 1362</span>                                <span class="comment">// Face area = magnitude of csi metric at [k][j][24]</span></div>
-<div class="line"><span class="lineno"> 1363</span>                                localAreaSum += sqrt(csi[k][j][i].x * csi[k][j][i].x +</div>
-<div class="line"><span class="lineno"> 1364</span>                                                csi[k][j][i].y * csi[k][j][i].y +</div>
-<div class="line"><span class="lineno"> 1365</span>                                                csi[k][j][i].z * csi[k][j][i].z);</div>
-<div class="line"><span class="lineno"> 1366</span>                            }</div>
-<div class="line"><span class="lineno"> 1367</span>                        }</div>
-<div class="line"><span class="lineno"> 1368</span>                    }</div>
-<div class="line"><span class="lineno"> 1369</span>                }</div>
-<div class="line"><span class="lineno"> 1370</span>                <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno"> 1371</span>                </div>
-<div class="line"><span class="lineno"> 1372</span>            <span class="comment">// ====================================================================</span></div>
-<div class="line"><span class="lineno"> 1373</span>            <span class="comment">// BC_FACE_NEG_Y: Face at j=0 (bottom boundary in j-direction)</span></div>
-<div class="line"><span class="lineno"> 1374</span>            <span class="comment">// ====================================================================</span></div>
-<div class="line"><span class="lineno"> 1375</span>            <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="variables_8h.html#afc4c17936462d8236c21005c4cf6bbafad74ee1b3767f0c8d5251abe91549c99a">BC_FACE_NEG_Y</a>:</div>
-<div class="line"><span class="lineno"> 1376</span>                <span class="keywordflow">if</span> (ys == 0) {</div>
-<div class="line"><span class="lineno"> 1377</span>                    PetscInt j = 0;  <span class="comment">// Face is at node index j=0</span></div>
-<div class="line"><span class="lineno"> 1378</span>                    </div>
-<div class="line"><span class="lineno"> 1379</span>                    <span class="comment">// ---- Part 1: Center calculation (ALL physical nodes) ----</span></div>
-<div class="line"><span class="lineno"> 1380</span>                    <span class="comment">// For mx=26, mz=98: i∈[0,24], k∈[0,96] → 25×97 = 2,425 nodes</span></div>
-<div class="line"><span class="lineno"> 1381</span>                    <span class="keywordflow">for</span> (PetscInt k = zs; k &lt; k_max; k++) {</div>
-<div class="line"><span class="lineno"> 1382</span>                        <span class="keywordflow">for</span> (PetscInt i = xs; i &lt; i_max; i++) {</div>
-<div class="line"><span class="lineno"> 1383</span>                            local_sum[0] += coor[k][j][i].<a class="code hl_variable" href="variables_8h.html#a718a09fbedf450248eaf7019a980e139">x</a>;</div>
-<div class="line"><span class="lineno"> 1384</span>                            local_sum[1] += coor[k][j][i].<a class="code hl_variable" href="variables_8h.html#ad032e456f7f4b32b9ac0d94be05de204">y</a>;</div>
-<div class="line"><span class="lineno"> 1385</span>                            local_sum[2] += coor[k][j][i].<a class="code hl_variable" href="variables_8h.html#a9f0c002a2c7cde3b6ac843ab9185f4d4">z</a>;</div>
-<div class="line"><span class="lineno"> 1386</span>                            local_n_points++;</div>
-<div class="line"><span class="lineno"> 1387</span>                        }</div>
-<div class="line"><span class="lineno"> 1388</span>                    }</div>
-<div class="line"><span class="lineno"> 1389</span>                    </div>
-<div class="line"><span class="lineno"> 1390</span>                    <span class="comment">// ---- Part 2: Area calculation (INTERIOR cells only) ----</span></div>
-<div class="line"><span class="lineno"> 1391</span>                    <span class="comment">// For mx=26, mz=98: i∈[1,24], k∈[1,96] → 24×96 = 2,304 cells</span></div>
-<div class="line"><span class="lineno"> 1392</span>                    <span class="keywordflow">for</span> (PetscInt k = lzs; k &lt; lze; k++) {</div>
-<div class="line"><span class="lineno"> 1393</span>                        <span class="keywordflow">for</span> (PetscInt i = lxs; i &lt; lxe; i++) {</div>
-<div class="line"><span class="lineno"> 1394</span>                            <span class="comment">// nvert[k][j+1][i] = nvert[k][1][i] checks Cell 0</span></div>
-<div class="line"><span class="lineno"> 1395</span>                            <span class="keywordflow">if</span> (nvert[k][j+1][i] &lt; 0.1) {</div>
-<div class="line"><span class="lineno"> 1396</span>                                <span class="comment">// Face area = magnitude of eta metric at [k][0][i]</span></div>
-<div class="line"><span class="lineno"> 1397</span>                                localAreaSum += sqrt(eta[k][j][i].x * eta[k][j][i].x +</div>
-<div class="line"><span class="lineno"> 1398</span>                                                eta[k][j][i].y * eta[k][j][i].y +</div>
-<div class="line"><span class="lineno"> 1399</span>                                                eta[k][j][i].z * eta[k][j][i].z);</div>
-<div class="line"><span class="lineno"> 1400</span>                            }</div>
-<div class="line"><span class="lineno"> 1401</span>                        }</div>
-<div class="line"><span class="lineno"> 1402</span>                    }</div>
-<div class="line"><span class="lineno"> 1403</span>                }</div>
-<div class="line"><span class="lineno"> 1404</span>                <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno"> 1405</span>                </div>
-<div class="line"><span class="lineno"> 1406</span>            <span class="comment">// ====================================================================</span></div>
-<div class="line"><span class="lineno"> 1407</span>            <span class="comment">// BC_FACE_POS_Y: Face at j=JM-1 (top boundary in j-direction)</span></div>
-<div class="line"><span class="lineno"> 1408</span>            <span class="comment">// ====================================================================</span></div>
-<div class="line"><span class="lineno"> 1409</span>            <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="variables_8h.html#afc4c17936462d8236c21005c4cf6bbafa9c068efc5178fd37591bbcdf5e86b3fb">BC_FACE_POS_Y</a>:</div>
-<div class="line"><span class="lineno"> 1410</span>                <span class="keywordflow">if</span> (ye == my) {</div>
-<div class="line"><span class="lineno"> 1411</span>                    PetscInt j = my - 2;  <span class="comment">// Last physical node (e.g., j=24 for my=26)</span></div>
-<div class="line"><span class="lineno"> 1412</span>                    </div>
-<div class="line"><span class="lineno"> 1413</span>                    <span class="comment">// ---- Part 1: Center calculation (ALL physical nodes) ----</span></div>
-<div class="line"><span class="lineno"> 1414</span>                    <span class="keywordflow">for</span> (PetscInt k = zs; k &lt; k_max; k++) {</div>
-<div class="line"><span class="lineno"> 1415</span>                        <span class="keywordflow">for</span> (PetscInt i = xs; i &lt; i_max; i++) {</div>
-<div class="line"><span class="lineno"> 1416</span>                            local_sum[0] += coor[k][j][i].<a class="code hl_variable" href="variables_8h.html#a718a09fbedf450248eaf7019a980e139">x</a>;</div>
-<div class="line"><span class="lineno"> 1417</span>                            local_sum[1] += coor[k][j][i].<a class="code hl_variable" href="variables_8h.html#ad032e456f7f4b32b9ac0d94be05de204">y</a>;</div>
-<div class="line"><span class="lineno"> 1418</span>                            local_sum[2] += coor[k][j][i].<a class="code hl_variable" href="variables_8h.html#a9f0c002a2c7cde3b6ac843ab9185f4d4">z</a>;</div>
-<div class="line"><span class="lineno"> 1419</span>                            local_n_points++;</div>
-<div class="line"><span class="lineno"> 1420</span>                        }</div>
-<div class="line"><span class="lineno"> 1421</span>                    }</div>
-<div class="line"><span class="lineno"> 1422</span>                    </div>
-<div class="line"><span class="lineno"> 1423</span>                    <span class="comment">// ---- Part 2: Area calculation (INTERIOR cells only) ----</span></div>
-<div class="line"><span class="lineno"> 1424</span>                    <span class="keywordflow">for</span> (PetscInt k = lzs; k &lt; lze; k++) {</div>
-<div class="line"><span class="lineno"> 1425</span>                        <span class="keywordflow">for</span> (PetscInt i = lxs; i &lt; lxe; i++) {</div>
-<div class="line"><span class="lineno"> 1426</span>                            <span class="comment">// nvert[k][j][i] = nvert[k][24][i] checks last cell (Cell 23)</span></div>
-<div class="line"><span class="lineno"> 1427</span>                            <span class="keywordflow">if</span> (nvert[k][j][i] &lt; 0.1) {</div>
-<div class="line"><span class="lineno"> 1428</span>                                <span class="comment">// Face area = magnitude of eta metric at [k][24][i]</span></div>
-<div class="line"><span class="lineno"> 1429</span>                                localAreaSum += sqrt(eta[k][j][i].x * eta[k][j][i].x +</div>
-<div class="line"><span class="lineno"> 1430</span>                                                eta[k][j][i].y * eta[k][j][i].y +</div>
-<div class="line"><span class="lineno"> 1431</span>                                                eta[k][j][i].z * eta[k][j][i].z);</div>
-<div class="line"><span class="lineno"> 1432</span>                            }</div>
-<div class="line"><span class="lineno"> 1433</span>                        }</div>
-<div class="line"><span class="lineno"> 1434</span>                    }</div>
-<div class="line"><span class="lineno"> 1435</span>                }</div>
-<div class="line"><span class="lineno"> 1436</span>                <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno"> 1437</span>                </div>
-<div class="line"><span class="lineno"> 1438</span>            <span class="comment">// ====================================================================</span></div>
-<div class="line"><span class="lineno"> 1439</span>            <span class="comment">// BC_FACE_NEG_Z: Face at k=0 (inlet, bottom boundary in k-direction)</span></div>
-<div class="line"><span class="lineno"> 1440</span>            <span class="comment">// ====================================================================</span></div>
-<div class="line"><span class="lineno"> 1441</span>            <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="variables_8h.html#afc4c17936462d8236c21005c4cf6bbafaa686c3443b4073aa247c2446ae9d5c8d">BC_FACE_NEG_Z</a>:</div>
-<div class="line"><span class="lineno"> 1442</span>                <span class="keywordflow">if</span> (zs == 0) {</div>
-<div class="line"><span class="lineno"> 1443</span>                    PetscInt k = 0;  <span class="comment">// Face is at node index k=0</span></div>
-<div class="line"><span class="lineno"> 1444</span>                    </div>
-<div class="line"><span class="lineno"> 1445</span>                    <span class="comment">// ---- Part 1: Center calculation (ALL physical nodes) ----</span></div>
-<div class="line"><span class="lineno"> 1446</span>                    <span class="comment">// For mx=26, my=26: i∈[0,24], j∈[0,24] → 25×25 = 625 nodes</span></div>
-<div class="line"><span class="lineno"> 1447</span>                    <span class="keywordflow">for</span> (PetscInt j = ys; j &lt; j_max; j++) {</div>
-<div class="line"><span class="lineno"> 1448</span>                        <span class="keywordflow">for</span> (PetscInt i = xs; i &lt; i_max; i++) {</div>
-<div class="line"><span class="lineno"> 1449</span>                            local_sum[0] += coor[k][j][i].<a class="code hl_variable" href="variables_8h.html#a718a09fbedf450248eaf7019a980e139">x</a>;</div>
-<div class="line"><span class="lineno"> 1450</span>                            local_sum[1] += coor[k][j][i].<a class="code hl_variable" href="variables_8h.html#ad032e456f7f4b32b9ac0d94be05de204">y</a>;</div>
-<div class="line"><span class="lineno"> 1451</span>                            local_sum[2] += coor[k][j][i].<a class="code hl_variable" href="variables_8h.html#a9f0c002a2c7cde3b6ac843ab9185f4d4">z</a>;</div>
-<div class="line"><span class="lineno"> 1452</span>                            local_n_points++;</div>
-<div class="line"><span class="lineno"> 1453</span>                        }</div>
-<div class="line"><span class="lineno"> 1454</span>                    }</div>
-<div class="line"><span class="lineno"> 1455</span>                    </div>
-<div class="line"><span class="lineno"> 1456</span>                    <span class="comment">// ---- Part 2: Area calculation (INTERIOR cells only) ----</span></div>
-<div class="line"><span class="lineno"> 1457</span>                    <span class="comment">// For mx=26, my=26: i∈[1,24], j∈[1,24] → 24×24 = 576 cells</span></div>
-<div class="line"><span class="lineno"> 1458</span>                    <span class="keywordflow">for</span> (PetscInt j = lys; j &lt; lye; j++) {</div>
-<div class="line"><span class="lineno"> 1459</span>                        <span class="keywordflow">for</span> (PetscInt i = lxs; i &lt; lxe; i++) {</div>
-<div class="line"><span class="lineno"> 1460</span>                            <span class="comment">// nvert[k+1][j][i] = nvert[1][j][i] checks Cell 0</span></div>
-<div class="line"><span class="lineno"> 1461</span>                            <span class="comment">// (Physical Cell 0 in i-j plane, stored at shifted index [1])</span></div>
-<div class="line"><span class="lineno"> 1462</span>                            <span class="keywordflow">if</span> (nvert[k+1][j][i] &lt; 0.1) {</div>
-<div class="line"><span class="lineno"> 1463</span>                                <span class="comment">// Face area = magnitude of zet metric at [0][j][i]</span></div>
-<div class="line"><span class="lineno"> 1464</span>                                localAreaSum += sqrt(zet[k][j][i].x * zet[k][j][i].x +</div>
-<div class="line"><span class="lineno"> 1465</span>                                                zet[k][j][i].y * zet[k][j][i].y +</div>
-<div class="line"><span class="lineno"> 1466</span>                                                zet[k][j][i].z * zet[k][j][i].z);</div>
-<div class="line"><span class="lineno"> 1467</span>                            }</div>
-<div class="line"><span class="lineno"> 1468</span>                        }</div>
-<div class="line"><span class="lineno"> 1469</span>                    }</div>
-<div class="line"><span class="lineno"> 1470</span>                }</div>
-<div class="line"><span class="lineno"> 1471</span>                <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno"> 1472</span>                </div>
-<div class="line"><span class="lineno"> 1473</span>            <span class="comment">// ====================================================================</span></div>
-<div class="line"><span class="lineno"> 1474</span>            <span class="comment">// BC_FACE_POS_Z: Face at k=KM-1 (outlet, top boundary in k-direction)</span></div>
-<div class="line"><span class="lineno"> 1475</span>            <span class="comment">// ====================================================================</span></div>
-<div class="line"><span class="lineno"> 1476</span>            <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="variables_8h.html#afc4c17936462d8236c21005c4cf6bbafa4ce567113013a4c4cafd58543ac2b61e">BC_FACE_POS_Z</a>:</div>
-<div class="line"><span class="lineno"> 1477</span>                <span class="keywordflow">if</span> (ze == mz) {</div>
-<div class="line"><span class="lineno"> 1478</span>                    PetscInt k = mz - 2;  <span class="comment">// Last physical node (e.g., k=96 for mz=98)</span></div>
-<div class="line"><span class="lineno"> 1479</span>                    </div>
-<div class="line"><span class="lineno"> 1480</span>                    <span class="comment">// ---- Part 1: Center calculation (ALL physical nodes) ----</span></div>
-<div class="line"><span class="lineno"> 1481</span>                    <span class="comment">// For mx=26, my=26: i∈[0,24], j∈[0,24] → 25×25 = 625 nodes</span></div>
-<div class="line"><span class="lineno"> 1482</span>                    <span class="keywordflow">for</span> (PetscInt j = ys; j &lt; j_max; j++) {</div>
-<div class="line"><span class="lineno"> 1483</span>                        <span class="keywordflow">for</span> (PetscInt i = xs; i &lt; i_max; i++) {</div>
-<div class="line"><span class="lineno"> 1484</span>                            local_sum[0] += coor[k][j][i].<a class="code hl_variable" href="variables_8h.html#a718a09fbedf450248eaf7019a980e139">x</a>;</div>
-<div class="line"><span class="lineno"> 1485</span>                            local_sum[1] += coor[k][j][i].<a class="code hl_variable" href="variables_8h.html#ad032e456f7f4b32b9ac0d94be05de204">y</a>;</div>
-<div class="line"><span class="lineno"> 1486</span>                            local_sum[2] += coor[k][j][i].<a class="code hl_variable" href="variables_8h.html#a9f0c002a2c7cde3b6ac843ab9185f4d4">z</a>;</div>
-<div class="line"><span class="lineno"> 1487</span>                            local_n_points++;</div>
-<div class="line"><span class="lineno"> 1488</span>                        }</div>
-<div class="line"><span class="lineno"> 1489</span>                    }</div>
-<div class="line"><span class="lineno"> 1490</span>                    </div>
-<div class="line"><span class="lineno"> 1491</span>                    <span class="comment">// ---- Part 2: Area calculation (INTERIOR cells only) ----</span></div>
-<div class="line"><span class="lineno"> 1492</span>                    <span class="comment">// For mx=26, my=26: i∈[1,24], j∈[1,24] → 24×24 = 576 cells</span></div>
-<div class="line"><span class="lineno"> 1493</span>                    <span class="keywordflow">for</span> (PetscInt j = lys; j &lt; lye; j++) {</div>
-<div class="line"><span class="lineno"> 1494</span>                        <span class="keywordflow">for</span> (PetscInt i = lxs; i &lt; lxe; i++) {</div>
-<div class="line"><span class="lineno"> 1495</span>                            <span class="comment">// nvert[k][j][i] = nvert[96][j][i] checks last cell (Cell 95)</span></div>
-<div class="line"><span class="lineno"> 1496</span>                            <span class="comment">// (Physical Cell 95, stored at shifted index [96])</span></div>
-<div class="line"><span class="lineno"> 1497</span>                            <span class="keywordflow">if</span> (nvert[k][j][i] &lt; 0.1) {</div>
-<div class="line"><span class="lineno"> 1498</span>                                <span class="comment">// Face area = magnitude of zet metric at [96][j][i]</span></div>
-<div class="line"><span class="lineno"> 1499</span>                                localAreaSum += sqrt(zet[k][j][i].x * zet[k][j][i].x +</div>
-<div class="line"><span class="lineno"> 1500</span>                                                zet[k][j][i].y * zet[k][j][i].y +</div>
-<div class="line"><span class="lineno"> 1501</span>                                                zet[k][j][i].z * zet[k][j][i].z);</div>
-<div class="line"><span class="lineno"> 1502</span>                            }</div>
-<div class="line"><span class="lineno"> 1503</span>                        }</div>
-<div class="line"><span class="lineno"> 1504</span>                    }</div>
-<div class="line"><span class="lineno"> 1505</span>                }</div>
-<div class="line"><span class="lineno"> 1506</span>                <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno"> 1507</span>                </div>
-<div class="line"><span class="lineno"> 1508</span>            <span class="keywordflow">default</span>:</div>
-<div class="line"><span class="lineno"> 1509</span>                SETERRQ(PETSC_COMM_WORLD, PETSC_ERR_ARG_OUTOFRANGE, </div>
-<div class="line"><span class="lineno"> 1510</span>                        <span class="stringliteral">&quot;Unknown face_id %d in CalculateFaceCenterAndArea&quot;</span>, face_id);</div>
-<div class="line"><span class="lineno"> 1511</span>        }</div>
-<div class="line"><span class="lineno"> 1512</span>        </div>
-<div class="line"><span class="lineno"> 1513</span>        <span class="comment">// ========================================================================</span></div>
-<div class="line"><span class="lineno"> 1514</span>        <span class="comment">// Step 4: Restore array access (release pointers)</span></div>
-<div class="line"><span class="lineno"> 1515</span>        <span class="comment">// ========================================================================</span></div>
-<div class="line"><span class="lineno"> 1516</span>        ierr = DMDAVecRestoreArrayRead(user-&gt;<a class="code hl_variable" href="variables_8h.html#a69966d928601d61d4f526636f84396c5">fda</a>, lCoor, &amp;coor); CHKERRQ(ierr);</div>
-<div class="line"><span class="lineno"> 1517</span>        ierr = DMDAVecRestoreArrayRead(user-&gt;<a class="code hl_variable" href="variables_8h.html#af031acb43b014d5ac788aa9003491e75">da</a>, user-&gt;<a class="code hl_variable" href="variables_8h.html#a2f213dcdaf9617bfb44e4f22857f2e56">lNvert</a>, &amp;nvert); CHKERRQ(ierr);</div>
-<div class="line"><span class="lineno"> 1518</span>        ierr = DMDAVecRestoreArrayRead(user-&gt;<a class="code hl_variable" href="variables_8h.html#a69966d928601d61d4f526636f84396c5">fda</a>, user-&gt;<a class="code hl_variable" href="variables_8h.html#a9693ebf5c9ea601d5ebaf6d24cc60721">lCsi</a>, &amp;csi); CHKERRQ(ierr);</div>
-<div class="line"><span class="lineno"> 1519</span>        ierr = DMDAVecRestoreArrayRead(user-&gt;<a class="code hl_variable" href="variables_8h.html#a69966d928601d61d4f526636f84396c5">fda</a>, user-&gt;<a class="code hl_variable" href="variables_8h.html#ad4296b10d8eb7b065165582f5cc85897">lEta</a>, &amp;eta); CHKERRQ(ierr);</div>
-<div class="line"><span class="lineno"> 1520</span>        ierr = DMDAVecRestoreArrayRead(user-&gt;<a class="code hl_variable" href="variables_8h.html#a69966d928601d61d4f526636f84396c5">fda</a>, user-&gt;<a class="code hl_variable" href="variables_8h.html#a414751d7a391a78834cdce87b52a066f">lZet</a>, &amp;zet); CHKERRQ(ierr);</div>
-<div class="line"><span class="lineno"> 1521</span>    }    </div>
-<div class="line"><span class="lineno"> 1522</span>    <span class="comment">// ========================================================================</span></div>
-<div class="line"><span class="lineno"> 1523</span>    <span class="comment">// Step 5: Perform MPI reductions to get global sums</span></div>
-<div class="line"><span class="lineno"> 1524</span>    <span class="comment">// ========================================================================</span></div>
-<div class="line"><span class="lineno"> 1525</span>    <span class="comment">// Sum coordinate contributions from all ranks</span></div>
-<div class="line"><span class="lineno"> 1526</span>    ierr = MPI_Allreduce(local_sum, global_sum, 3, MPI_DOUBLE, MPI_SUM, </div>
-<div class="line"><span class="lineno"> 1527</span>                         PETSC_COMM_WORLD); CHKERRQ(ierr);</div>
-<div class="line"><span class="lineno"> 1528</span>    </div>
-<div class="line"><span class="lineno"> 1529</span>    <span class="comment">// Sum node counts from all ranks</span></div>
-<div class="line"><span class="lineno"> 1530</span>    ierr = MPI_Allreduce(&amp;local_n_points, &amp;global_n_points, 1, MPI_COUNT, MPI_SUM, </div>
-<div class="line"><span class="lineno"> 1531</span>                         PETSC_COMM_WORLD); CHKERRQ(ierr);</div>
-<div class="line"><span class="lineno"> 1532</span>    </div>
-<div class="line"><span class="lineno"> 1533</span>    <span class="comment">// Sum area contributions from all ranks</span></div>
-<div class="line"><span class="lineno"> 1534</span>    ierr = MPI_Allreduce(&amp;localAreaSum, &amp;globalAreaSum, 1, MPI_DOUBLE, MPI_SUM, </div>
-<div class="line"><span class="lineno"> 1535</span>                         PETSC_COMM_WORLD); CHKERRQ(ierr);</div>
-<div class="line"><span class="lineno"> 1536</span> </div>
-<div class="line"><span class="lineno"> 1537</span>    <span class="comment">// ========================================================================</span></div>
-<div class="line"><span class="lineno"> 1538</span>    <span class="comment">// Step 6: Calculate geometric center by averaging coordinates</span></div>
-<div class="line"><span class="lineno"> 1539</span>    <span class="comment">// ========================================================================</span></div>
-<div class="line"><span class="lineno"> 1540</span>    <span class="keywordflow">if</span> (global_n_points &gt; 0) {</div>
-<div class="line"><span class="lineno"> 1541</span>        face_center-&gt;<a class="code hl_variable" href="variables_8h.html#a718a09fbedf450248eaf7019a980e139">x</a> = global_sum[0] / global_n_points;</div>
-<div class="line"><span class="lineno"> 1542</span>        face_center-&gt;<a class="code hl_variable" href="variables_8h.html#ad032e456f7f4b32b9ac0d94be05de204">y</a> = global_sum[1] / global_n_points;</div>
-<div class="line"><span class="lineno"> 1543</span>        face_center-&gt;<a class="code hl_variable" href="variables_8h.html#a9f0c002a2c7cde3b6ac843ab9185f4d4">z</a> = global_sum[2] / global_n_points;</div>
-<div class="line"><span class="lineno"> 1544</span>        <a class="code hl_define" href="logging_8h.html#a4a671b0e347e0a22b0df806f246d5d11">LOG_ALLOW</a>(<a class="code hl_define" href="logging_8h.html#a3de33738fd3c7e77bffbcfaefc3e7645">GLOBAL</a>, <a class="code hl_enumvalue" href="logging_8h.html#aca1fd1d8935433e6ba2e3918214e07f9a6e98ff471e3ce6c4ef2d75c37ee51837">LOG_INFO</a>, </div>
-<div class="line"><span class="lineno"> 1545</span>                  <span class="stringliteral">&quot;Calculated center for Face %s: (x=%.4f, y=%.4f, z=%.4f) from %lld nodes\n&quot;</span>, </div>
-<div class="line"><span class="lineno"> 1546</span>                  <a class="code hl_function" href="logging_8h.html#a46638a78fe01e24d946d9103d5d2fde9">BCFaceToString</a>(face_id), </div>
-<div class="line"><span class="lineno"> 1547</span>                  face_center-&gt;<a class="code hl_variable" href="variables_8h.html#a718a09fbedf450248eaf7019a980e139">x</a>, face_center-&gt;<a class="code hl_variable" href="variables_8h.html#ad032e456f7f4b32b9ac0d94be05de204">y</a>, face_center-&gt;<a class="code hl_variable" href="variables_8h.html#a9f0c002a2c7cde3b6ac843ab9185f4d4">z</a>,</div>
-<div class="line"><span class="lineno"> 1548</span>                  (<span class="keywordtype">long</span> <span class="keywordtype">long</span>)global_n_points);</div>
-<div class="line"><span class="lineno"> 1549</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno"> 1550</span>        <span class="comment">// No nodes found - this should not happen for a valid face</span></div>
-<div class="line"><span class="lineno"> 1551</span>        <a class="code hl_define" href="logging_8h.html#a4a671b0e347e0a22b0df806f246d5d11">LOG_ALLOW</a>(<a class="code hl_define" href="logging_8h.html#a3de33738fd3c7e77bffbcfaefc3e7645">GLOBAL</a>, <a class="code hl_enumvalue" href="logging_8h.html#aca1fd1d8935433e6ba2e3918214e07f9a8f6fe15bfe15104da6d1b360194a5400">LOG_WARNING</a>, </div>
-<div class="line"><span class="lineno"> 1552</span>                  <span class="stringliteral">&quot;WARNING: Face %s identified but no grid points found. Center not calculated.\n&quot;</span>,</div>
-<div class="line"><span class="lineno"> 1553</span>                  <a class="code hl_function" href="logging_8h.html#a46638a78fe01e24d946d9103d5d2fde9">BCFaceToString</a>(face_id));</div>
-<div class="line"><span class="lineno"> 1554</span>        face_center-&gt;<a class="code hl_variable" href="variables_8h.html#a718a09fbedf450248eaf7019a980e139">x</a> = face_center-&gt;<a class="code hl_variable" href="variables_8h.html#ad032e456f7f4b32b9ac0d94be05de204">y</a> = face_center-&gt;<a class="code hl_variable" href="variables_8h.html#a9f0c002a2c7cde3b6ac843ab9185f4d4">z</a> = 0.0;</div>
-<div class="line"><span class="lineno"> 1555</span>    }</div>
-<div class="line"><span class="lineno"> 1556</span>    </div>
-<div class="line"><span class="lineno"> 1557</span>    <span class="comment">// ========================================================================</span></div>
-<div class="line"><span class="lineno"> 1558</span>    <span class="comment">// Step 7: Return computed total area</span></div>
-<div class="line"><span class="lineno"> 1559</span>    <span class="comment">// ========================================================================</span></div>
-<div class="line"><span class="lineno"> 1560</span>    *face_area = globalAreaSum;</div>
-<div class="line"><span class="lineno"> 1561</span>    <a class="code hl_define" href="logging_8h.html#a4a671b0e347e0a22b0df806f246d5d11">LOG_ALLOW</a>(<a class="code hl_define" href="logging_8h.html#a3de33738fd3c7e77bffbcfaefc3e7645">GLOBAL</a>, <a class="code hl_enumvalue" href="logging_8h.html#aca1fd1d8935433e6ba2e3918214e07f9a6e98ff471e3ce6c4ef2d75c37ee51837">LOG_INFO</a>, </div>
-<div class="line"><span class="lineno"> 1562</span>              <span class="stringliteral">&quot;Calculated area for Face %s: Area=%.6f\n&quot;</span>, </div>
-<div class="line"><span class="lineno"> 1563</span>              <a class="code hl_function" href="logging_8h.html#a46638a78fe01e24d946d9103d5d2fde9">BCFaceToString</a>(face_id), *face_area);</div>
-<div class="line"><span class="lineno"> 1564</span> </div>
-<div class="line"><span class="lineno"> 1565</span>    <a class="code hl_define" href="logging_8h.html#a5fe7257f46131945aacf9a35e9de5874">PROFILE_FUNCTION_END</a>;</div>
-<div class="line"><span class="lineno"> 1566</span>    PetscFunctionReturn(0);</div>
-<div class="line"><span class="lineno"> 1567</span>}</div>
-<div class="ttc" id="aBoundaries_8h_html_ad0cdc2301acd877465d3dca547721f8d"><div class="ttname"><a href="Boundaries_8h.html#ad0cdc2301acd877465d3dca547721f8d">CanRankServiceFace</a></div><div class="ttdeci">PetscErrorCode CanRankServiceFace(const DMDALocalInfo *info, PetscInt IM_nodes_global, PetscInt JM_nodes_global, PetscInt KM_nodes_global, BCFace face_id, PetscBool *can_service_out)</div><div class="ttdoc">Determines if the current MPI rank owns any part of a specified global face.</div><div class="ttdef"><b>Definition</b> <a href="Boundaries_8c_source.html#l00022">Boundaries.c:22</a></div></div>
+<div class="line"><span class="lineno"> 1214</span>    PetscErrorCode       ierr;</div>
+<div class="line"><span class="lineno"> 1215</span>    <span class="keyword">const</span> DMDALocalInfo *info = &amp;user-&gt;<a class="code hl_variable" href="variables_8h.html#acd99423029a666652ee1f5bf573619bc">info</a>;</div>
+<div class="line"><span class="lineno"> 1216</span>    <a class="code hl_struct" href="variables_8h.html#structBoundaryFaceElements">BoundaryFaceElements</a> e;</div>
+<div class="line"><span class="lineno"> 1217</span>    PetscReal            local_sum[3] = {0.0, 0.0, 0.0};   <span class="comment">// This rank&#39;s sum of the face&#39;s node coordinates</span></div>
+<div class="line"><span class="lineno"> 1218</span>    PetscReal            localAreaSum = 0.0;               <span class="comment">// This rank&#39;s sum of face-element areas</span></div>
+<div class="line"><span class="lineno"> 1219</span>    PetscCount           local_n_points = 0;               <span class="comment">// This rank&#39;s count of the face&#39;s nodes</span></div>
+<div class="line"><span class="lineno"> 1220</span>    PetscReal            global_sum[3] = {0.0, 0.0, 0.0};</div>
+<div class="line"><span class="lineno"> 1221</span>    PetscReal            globalAreaSum = 0.0;</div>
+<div class="line"><span class="lineno"> 1222</span>    PetscCount           global_n_points = 0;</div>
+<div class="line"><span class="lineno"> 1223</span> </div>
+<div class="line"><span class="lineno"> 1224</span>    PetscFunctionBeginUser;</div>
+<div class="line"><span class="lineno"> 1225</span>    <a class="code hl_define" href="logging_8h.html#ace99f3e207ccb2e46e9b782f9e57732e">PROFILE_FUNCTION_BEGIN</a>;</div>
+<div class="line"><span class="lineno"> 1226</span> </div>
+<div class="line"><span class="lineno"> 1227</span>    PetscCall(<a class="code hl_function" href="Boundaries_8h.html#a9d3cd971debcb356865201bb0d7edde2">GetBoundaryFaceElements</a>(user, face_id, &amp;e));</div>
+<div class="line"><span class="lineno"> 1228</span>    <span class="keywordflow">if</span> (e.<a class="code hl_variable" href="variables_8h.html#ab62c469c1c14c8163fdd0a33286b3c6d">n</a>[0] * e.<a class="code hl_variable" href="variables_8h.html#ab62c469c1c14c8163fdd0a33286b3c6d">n</a>[1] &gt; 0) {</div>
+<div class="line"><span class="lineno"> 1229</span>        <span class="keyword">const</span> Vec          lmetric = (e.<a class="code hl_variable" href="variables_8h.html#a4c2a788e97e3d8c5b31dcd71755157e0">normal</a> == 0) ? user-&gt;<a class="code hl_variable" href="variables_8h.html#a9693ebf5c9ea601d5ebaf6d24cc60721">lCsi</a> : (e.normal == 1) ? user-&gt;lEta : user-&gt;lZet;</div>
+<div class="line"><span class="lineno"> 1230</span>        <span class="keyword">const</span> PetscInt     start[3] = {info-&gt;xs, info-&gt;ys, info-&gt;zs};</div>
+<div class="line"><span class="lineno"> 1231</span>        <span class="comment">// Owned nodes, without the dummy point at m - 1 that holds no node.</span></div>
+<div class="line"><span class="lineno"> 1232</span>        <span class="keyword">const</span> PetscInt     end[3] = {PetscMin(info-&gt;xs + info-&gt;xm, info-&gt;mx - 1), PetscMin(info-&gt;ys + info-&gt;ym, info-&gt;my - 1),</div>
+<div class="line"><span class="lineno"> 1233</span>                                     PetscMin(info-&gt;zs + info-&gt;zm, info-&gt;mz - 1)};</div>
+<div class="line"><span class="lineno"> 1234</span>        <span class="keyword">const</span> <a class="code hl_struct" href="variables_8h.html#structCmpnts">Cmpnts</a>    ***coor, ***metric;</div>
+<div class="line"><span class="lineno"> 1235</span>        <span class="keyword">const</span> PetscReal ***nvert;</div>
+<div class="line"><span class="lineno"> 1236</span> </div>
+<div class="line"><span class="lineno"> 1237</span>        PetscCall(DMDAVecGetArrayRead(user-&gt;<a class="code hl_variable" href="variables_8h.html#a69966d928601d61d4f526636f84396c5">fda</a>, user-&gt;<a class="code hl_variable" href="variables_8h.html#abb9af1a31369fa7be8d8243eb66b8d70">lCoor</a>, (<span class="keywordtype">void</span> *)&amp;coor));</div>
+<div class="line"><span class="lineno"> 1238</span>        PetscCall(DMDAVecGetArrayRead(user-&gt;<a class="code hl_variable" href="variables_8h.html#af031acb43b014d5ac788aa9003491e75">da</a>, user-&gt;<a class="code hl_variable" href="variables_8h.html#a2f213dcdaf9617bfb44e4f22857f2e56">lNvert</a>, (<span class="keywordtype">void</span> *)&amp;nvert));</div>
+<div class="line"><span class="lineno"> 1239</span>        PetscCall(DMDAVecGetArrayRead(user-&gt;<a class="code hl_variable" href="variables_8h.html#a69966d928601d61d4f526636f84396c5">fda</a>, lmetric, (<span class="keywordtype">void</span> *)&amp;metric));</div>
+<div class="line"><span class="lineno"> 1240</span> </div>
+<div class="line"><span class="lineno"> 1241</span>        <span class="comment">// The centre averages every node of the face, edges and corners included.</span></div>
+<div class="line"><span class="lineno"> 1242</span>        <span class="keywordflow">for</span> (PetscInt b = start[e.<a class="code hl_variable" href="variables_8h.html#af206cbc0c31439b704e7b6dfdf859990">b</a>]; b &lt; end[e.<a class="code hl_variable" href="variables_8h.html#af206cbc0c31439b704e7b6dfdf859990">b</a>]; b++)</div>
+<div class="line"><span class="lineno"> 1243</span>        <span class="keywordflow">for</span> (PetscInt a = start[e.<a class="code hl_variable" href="variables_8h.html#ae66ef3374a7c0fd870504adf4b82a2ac">a</a>]; a &lt; end[e.<a class="code hl_variable" href="variables_8h.html#ae66ef3374a7c0fd870504adf4b82a2ac">a</a>]; a++) {</div>
+<div class="line"><span class="lineno"> 1244</span>            PetscInt n[3];</div>
+<div class="line"><span class="lineno"> 1245</span> </div>
+<div class="line"><span class="lineno"> 1246</span>            n[e.<a class="code hl_variable" href="variables_8h.html#a4c2a788e97e3d8c5b31dcd71755157e0">normal</a>] = e.<a class="code hl_variable" href="variables_8h.html#a4b4f6bab96372e42db34b2c060a67c8e">layer</a>; n[e.<a class="code hl_variable" href="variables_8h.html#ae66ef3374a7c0fd870504adf4b82a2ac">a</a>] = a; n[e.<a class="code hl_variable" href="variables_8h.html#af206cbc0c31439b704e7b6dfdf859990">b</a>] = b;</div>
+<div class="line"><span class="lineno"> 1247</span>            local_sum[0] += coor[n[2]][n[1]][n[0]].<a class="code hl_variable" href="variables_8h.html#a718a09fbedf450248eaf7019a980e139">x</a>;</div>
+<div class="line"><span class="lineno"> 1248</span>            local_sum[1] += coor[n[2]][n[1]][n[0]].<a class="code hl_variable" href="variables_8h.html#ad032e456f7f4b32b9ac0d94be05de204">y</a>;</div>
+<div class="line"><span class="lineno"> 1249</span>            local_sum[2] += coor[n[2]][n[1]][n[0]].<a class="code hl_variable" href="variables_8h.html#a9f0c002a2c7cde3b6ac843ab9185f4d4">z</a>;</div>
+<div class="line"><span class="lineno"> 1250</span>            local_n_points++;</div>
+<div class="line"><span class="lineno"> 1251</span>        }</div>
+<div class="line"><span class="lineno"> 1252</span>        <span class="comment">// The area is that of the elements beside a fluid cell.</span></div>
+<div class="line"><span class="lineno"> 1253</span>        <span class="keywordflow">for</span> (PetscInt q = 0; q &lt; e.<a class="code hl_variable" href="variables_8h.html#ab62c469c1c14c8163fdd0a33286b3c6d">n</a>[1]; q++)</div>
+<div class="line"><span class="lineno"> 1254</span>        <span class="keywordflow">for</span> (PetscInt p = 0; p &lt; e.<a class="code hl_variable" href="variables_8h.html#ab62c469c1c14c8163fdd0a33286b3c6d">n</a>[0]; p++) {</div>
+<div class="line"><span class="lineno"> 1255</span>            PetscInt c[3], f[3], d[3];</div>
+<div class="line"><span class="lineno"> 1256</span> </div>
+<div class="line"><span class="lineno"> 1257</span>            <a class="code hl_function" href="Boundaries_8h.html#a12e924c482b50fc055a667d29a258ddd">GetBoundaryFaceElementIndices</a>(&amp;e, p, q, c, f, d);</div>
+<div class="line"><span class="lineno"> 1258</span>            <span class="keywordflow">if</span> (nvert[c[2]][c[1]][c[0]] &gt;= 0.1) <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno"> 1259</span>            <span class="keyword">const</span> <a class="code hl_struct" href="variables_8h.html#structCmpnts">Cmpnts</a> S = metric[f[2]][f[1]][f[0]];</div>
+<div class="line"><span class="lineno"> 1260</span>            localAreaSum += sqrt(S.<a class="code hl_variable" href="variables_8h.html#a718a09fbedf450248eaf7019a980e139">x</a> * S.<a class="code hl_variable" href="variables_8h.html#a718a09fbedf450248eaf7019a980e139">x</a> + S.<a class="code hl_variable" href="variables_8h.html#ad032e456f7f4b32b9ac0d94be05de204">y</a> * S.<a class="code hl_variable" href="variables_8h.html#ad032e456f7f4b32b9ac0d94be05de204">y</a> + S.<a class="code hl_variable" href="variables_8h.html#a9f0c002a2c7cde3b6ac843ab9185f4d4">z</a> * S.<a class="code hl_variable" href="variables_8h.html#a9f0c002a2c7cde3b6ac843ab9185f4d4">z</a>);</div>
+<div class="line"><span class="lineno"> 1261</span>        }</div>
+<div class="line"><span class="lineno"> 1262</span> </div>
+<div class="line"><span class="lineno"> 1263</span>        PetscCall(DMDAVecRestoreArrayRead(user-&gt;<a class="code hl_variable" href="variables_8h.html#a69966d928601d61d4f526636f84396c5">fda</a>, lmetric, (<span class="keywordtype">void</span> *)&amp;metric));</div>
+<div class="line"><span class="lineno"> 1264</span>        PetscCall(DMDAVecRestoreArrayRead(user-&gt;<a class="code hl_variable" href="variables_8h.html#af031acb43b014d5ac788aa9003491e75">da</a>, user-&gt;<a class="code hl_variable" href="variables_8h.html#a2f213dcdaf9617bfb44e4f22857f2e56">lNvert</a>, (<span class="keywordtype">void</span> *)&amp;nvert));</div>
+<div class="line"><span class="lineno"> 1265</span>        PetscCall(DMDAVecRestoreArrayRead(user-&gt;<a class="code hl_variable" href="variables_8h.html#a69966d928601d61d4f526636f84396c5">fda</a>, user-&gt;<a class="code hl_variable" href="variables_8h.html#abb9af1a31369fa7be8d8243eb66b8d70">lCoor</a>, (<span class="keywordtype">void</span> *)&amp;coor));</div>
+<div class="line"><span class="lineno"> 1266</span>    }</div>
+<div class="line"><span class="lineno"> 1267</span>    <span class="comment">// ========================================================================</span></div>
+<div class="line"><span class="lineno"> 1268</span>    <span class="comment">// Perform MPI reductions to get global sums</span></div>
+<div class="line"><span class="lineno"> 1269</span>    <span class="comment">// ========================================================================</span></div>
+<div class="line"><span class="lineno"> 1270</span>    <span class="comment">// Sum coordinate contributions from all ranks</span></div>
+<div class="line"><span class="lineno"> 1271</span>    ierr = MPI_Allreduce(local_sum, global_sum, 3, MPI_DOUBLE, MPI_SUM, </div>
+<div class="line"><span class="lineno"> 1272</span>                         PETSC_COMM_WORLD); CHKERRQ(ierr);</div>
+<div class="line"><span class="lineno"> 1273</span>    </div>
+<div class="line"><span class="lineno"> 1274</span>    <span class="comment">// Sum node counts from all ranks</span></div>
+<div class="line"><span class="lineno"> 1275</span>    ierr = MPI_Allreduce(&amp;local_n_points, &amp;global_n_points, 1, MPI_COUNT, MPI_SUM, </div>
+<div class="line"><span class="lineno"> 1276</span>                         PETSC_COMM_WORLD); CHKERRQ(ierr);</div>
+<div class="line"><span class="lineno"> 1277</span>    </div>
+<div class="line"><span class="lineno"> 1278</span>    <span class="comment">// Sum area contributions from all ranks</span></div>
+<div class="line"><span class="lineno"> 1279</span>    ierr = MPI_Allreduce(&amp;localAreaSum, &amp;globalAreaSum, 1, MPI_DOUBLE, MPI_SUM, </div>
+<div class="line"><span class="lineno"> 1280</span>                         PETSC_COMM_WORLD); CHKERRQ(ierr);</div>
+<div class="line"><span class="lineno"> 1281</span> </div>
+<div class="line"><span class="lineno"> 1282</span>    <span class="comment">// ========================================================================</span></div>
+<div class="line"><span class="lineno"> 1283</span>    <span class="comment">// Calculate geometric center by averaging coordinates</span></div>
+<div class="line"><span class="lineno"> 1284</span>    <span class="comment">// ========================================================================</span></div>
+<div class="line"><span class="lineno"> 1285</span>    <span class="keywordflow">if</span> (global_n_points &gt; 0) {</div>
+<div class="line"><span class="lineno"> 1286</span>        face_center-&gt;<a class="code hl_variable" href="variables_8h.html#a718a09fbedf450248eaf7019a980e139">x</a> = global_sum[0] / global_n_points;</div>
+<div class="line"><span class="lineno"> 1287</span>        face_center-&gt;<a class="code hl_variable" href="variables_8h.html#ad032e456f7f4b32b9ac0d94be05de204">y</a> = global_sum[1] / global_n_points;</div>
+<div class="line"><span class="lineno"> 1288</span>        face_center-&gt;<a class="code hl_variable" href="variables_8h.html#a9f0c002a2c7cde3b6ac843ab9185f4d4">z</a> = global_sum[2] / global_n_points;</div>
+<div class="line"><span class="lineno"> 1289</span>        <a class="code hl_define" href="logging_8h.html#a4a671b0e347e0a22b0df806f246d5d11">LOG_ALLOW</a>(<a class="code hl_define" href="logging_8h.html#a3de33738fd3c7e77bffbcfaefc3e7645">GLOBAL</a>, <a class="code hl_enumvalue" href="logging_8h.html#aca1fd1d8935433e6ba2e3918214e07f9a6e98ff471e3ce6c4ef2d75c37ee51837">LOG_INFO</a>, </div>
+<div class="line"><span class="lineno"> 1290</span>                  <span class="stringliteral">&quot;Calculated center for Face %s: (x=%.4f, y=%.4f, z=%.4f) from %lld nodes\n&quot;</span>, </div>
+<div class="line"><span class="lineno"> 1291</span>                  <a class="code hl_function" href="logging_8h.html#a46638a78fe01e24d946d9103d5d2fde9">BCFaceToString</a>(face_id), </div>
+<div class="line"><span class="lineno"> 1292</span>                  face_center-&gt;<a class="code hl_variable" href="variables_8h.html#a718a09fbedf450248eaf7019a980e139">x</a>, face_center-&gt;<a class="code hl_variable" href="variables_8h.html#ad032e456f7f4b32b9ac0d94be05de204">y</a>, face_center-&gt;<a class="code hl_variable" href="variables_8h.html#a9f0c002a2c7cde3b6ac843ab9185f4d4">z</a>,</div>
+<div class="line"><span class="lineno"> 1293</span>                  (<span class="keywordtype">long</span> <span class="keywordtype">long</span>)global_n_points);</div>
+<div class="line"><span class="lineno"> 1294</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno"> 1295</span>        <span class="comment">// No nodes found - this should not happen for a valid face</span></div>
+<div class="line"><span class="lineno"> 1296</span>        <a class="code hl_define" href="logging_8h.html#a4a671b0e347e0a22b0df806f246d5d11">LOG_ALLOW</a>(<a class="code hl_define" href="logging_8h.html#a3de33738fd3c7e77bffbcfaefc3e7645">GLOBAL</a>, <a class="code hl_enumvalue" href="logging_8h.html#aca1fd1d8935433e6ba2e3918214e07f9a8f6fe15bfe15104da6d1b360194a5400">LOG_WARNING</a>, </div>
+<div class="line"><span class="lineno"> 1297</span>                  <span class="stringliteral">&quot;WARNING: Face %s identified but no grid points found. Center not calculated.\n&quot;</span>,</div>
+<div class="line"><span class="lineno"> 1298</span>                  <a class="code hl_function" href="logging_8h.html#a46638a78fe01e24d946d9103d5d2fde9">BCFaceToString</a>(face_id));</div>
+<div class="line"><span class="lineno"> 1299</span>        face_center-&gt;<a class="code hl_variable" href="variables_8h.html#a718a09fbedf450248eaf7019a980e139">x</a> = face_center-&gt;<a class="code hl_variable" href="variables_8h.html#ad032e456f7f4b32b9ac0d94be05de204">y</a> = face_center-&gt;<a class="code hl_variable" href="variables_8h.html#a9f0c002a2c7cde3b6ac843ab9185f4d4">z</a> = 0.0;</div>
+<div class="line"><span class="lineno"> 1300</span>    }</div>
+<div class="line"><span class="lineno"> 1301</span>    </div>
+<div class="line"><span class="lineno"> 1302</span>    <span class="comment">// ========================================================================</span></div>
+<div class="line"><span class="lineno"> 1303</span>    <span class="comment">// Return computed total area</span></div>
+<div class="line"><span class="lineno"> 1304</span>    <span class="comment">// ========================================================================</span></div>
+<div class="line"><span class="lineno"> 1305</span>    *face_area = globalAreaSum;</div>
+<div class="line"><span class="lineno"> 1306</span>    <a class="code hl_define" href="logging_8h.html#a4a671b0e347e0a22b0df806f246d5d11">LOG_ALLOW</a>(<a class="code hl_define" href="logging_8h.html#a3de33738fd3c7e77bffbcfaefc3e7645">GLOBAL</a>, <a class="code hl_enumvalue" href="logging_8h.html#aca1fd1d8935433e6ba2e3918214e07f9a6e98ff471e3ce6c4ef2d75c37ee51837">LOG_INFO</a>, </div>
+<div class="line"><span class="lineno"> 1307</span>              <span class="stringliteral">&quot;Calculated area for Face %s: Area=%.6f\n&quot;</span>, </div>
+<div class="line"><span class="lineno"> 1308</span>              <a class="code hl_function" href="logging_8h.html#a46638a78fe01e24d946d9103d5d2fde9">BCFaceToString</a>(face_id), *face_area);</div>
+<div class="line"><span class="lineno"> 1309</span> </div>
+<div class="line"><span class="lineno"> 1310</span>    <a class="code hl_define" href="logging_8h.html#a5fe7257f46131945aacf9a35e9de5874">PROFILE_FUNCTION_END</a>;</div>
+<div class="line"><span class="lineno"> 1311</span>    PetscFunctionReturn(0);</div>
+<div class="line"><span class="lineno"> 1312</span>}</div>
+<div class="ttc" id="aBoundaries_8h_html_a12e924c482b50fc055a667d29a258ddd"><div class="ttname"><a href="Boundaries_8h.html#a12e924c482b50fc055a667d29a258ddd">GetBoundaryFaceElementIndices</a></div><div class="ttdeci">static void GetBoundaryFaceElementIndices(const BoundaryFaceElements *elements, PetscInt p, PetscInt q, PetscInt cell[3], PetscInt face[3], PetscInt dummy[3])</div><div class="ttdoc">The (i, j, k) indices of one element of a boundary face, from GetBoundaryFaceElements().</div><div class="ttdef"><b>Definition</b> <a href="Boundaries_8h_source.html#l00170">Boundaries.h:170</a></div></div>
+<div class="ttc" id="aBoundaries_8h_html_a9d3cd971debcb356865201bb0d7edde2"><div class="ttname"><a href="Boundaries_8h.html#a9d3cd971debcb356865201bb0d7edde2">GetBoundaryFaceElements</a></div><div class="ttdeci">PetscErrorCode GetBoundaryFaceElements(UserCtx *user, BCFace face_id, BoundaryFaceElements *elements)</div><div class="ttdoc">The elements of a boundary face this rank owns, as index ranges.</div><div class="ttdef"><b>Definition</b> <a href="Boundaries_8c_source.html#l00105">Boundaries.c:105</a></div></div>
 <div class="ttc" id="alogging_8h_html_a46638a78fe01e24d946d9103d5d2fde9"><div class="ttname"><a href="logging_8h.html#a46638a78fe01e24d946d9103d5d2fde9">BCFaceToString</a></div><div class="ttdeci">const char * BCFaceToString(BCFace face)</div><div class="ttdoc">Returns the canonical log token for a boundary-face enum value.</div><div class="ttdef"><b>Definition</b> <a href="logging_8c_source.html#l00640">logging.c:640</a></div></div>
 <div class="ttc" id="avariables_8h_html_a2f213dcdaf9617bfb44e4f22857f2e56"><div class="ttname"><a href="variables_8h.html#a2f213dcdaf9617bfb44e4f22857f2e56">UserCtx::lNvert</a></div><div class="ttdeci">Vec lNvert</div><div class="ttdef"><b>Definition</b> <a href="variables_8h_source.html#l01198">variables.h:1198</a></div></div>
-<div class="ttc" id="avariables_8h_html_a414751d7a391a78834cdce87b52a066f"><div class="ttname"><a href="variables_8h.html#a414751d7a391a78834cdce87b52a066f">UserCtx::lZet</a></div><div class="ttdeci">Vec lZet</div><div class="ttdef"><b>Definition</b> <a href="variables_8h_source.html#l01245">variables.h:1245</a></div></div>
+<div class="ttc" id="avariables_8h_html_a4b4f6bab96372e42db34b2c060a67c8e"><div class="ttname"><a href="variables_8h.html#a4b4f6bab96372e42db34b2c060a67c8e">BoundaryFaceElements::layer</a></div><div class="ttdeci">PetscInt layer</div><div class="ttdoc">Index along the normal of the face&#39;s metric and flux.</div><div class="ttdef"><b>Definition</b> <a href="variables_8h_source.html#l00418">variables.h:418</a></div></div>
+<div class="ttc" id="avariables_8h_html_a4c2a788e97e3d8c5b31dcd71755157e0"><div class="ttname"><a href="variables_8h.html#a4c2a788e97e3d8c5b31dcd71755157e0">BoundaryFaceElements::normal</a></div><div class="ttdeci">PetscInt normal</div><div class="ttdoc">Logical axis of the face normal.</div><div class="ttdef"><b>Definition</b> <a href="variables_8h_source.html#l00416">variables.h:416</a></div></div>
 <div class="ttc" id="avariables_8h_html_a9693ebf5c9ea601d5ebaf6d24cc60721"><div class="ttname"><a href="variables_8h.html#a9693ebf5c9ea601d5ebaf6d24cc60721">UserCtx::lCsi</a></div><div class="ttdeci">Vec lCsi</div><div class="ttdef"><b>Definition</b> <a href="variables_8h_source.html#l01245">variables.h:1245</a></div></div>
-<div class="ttc" id="avariables_8h_html_ad4296b10d8eb7b065165582f5cc85897"><div class="ttname"><a href="variables_8h.html#ad4296b10d8eb7b065165582f5cc85897">UserCtx::lEta</a></div><div class="ttdeci">Vec lEta</div><div class="ttdef"><b>Definition</b> <a href="variables_8h_source.html#l01245">variables.h:1245</a></div></div>
+<div class="ttc" id="avariables_8h_html_ab62c469c1c14c8163fdd0a33286b3c6d"><div class="ttname"><a href="variables_8h.html#ab62c469c1c14c8163fdd0a33286b3c6d">BoundaryFaceElements::n</a></div><div class="ttdeci">PetscInt n[2]</div><div class="ttdoc">Owned elements along a and b; 0 when this rank does not serve the face.</div><div class="ttdef"><b>Definition</b> <a href="variables_8h_source.html#l00420">variables.h:420</a></div></div>
+<div class="ttc" id="avariables_8h_html_ae66ef3374a7c0fd870504adf4b82a2ac"><div class="ttname"><a href="variables_8h.html#ae66ef3374a7c0fd870504adf4b82a2ac">BoundaryFaceElements::a</a></div><div class="ttdeci">PetscInt a</div><div class="ttdef"><b>Definition</b> <a href="variables_8h_source.html#l00417">variables.h:417</a></div></div>
 <div class="ttc" id="avariables_8h_html_af031acb43b014d5ac788aa9003491e75"><div class="ttname"><a href="variables_8h.html#af031acb43b014d5ac788aa9003491e75">UserCtx::da</a></div><div class="ttdeci">DM da</div><div class="ttdef"><b>Definition</b> <a href="variables_8h_source.html#l01164">variables.h:1164</a></div></div>
+<div class="ttc" id="avariables_8h_html_af206cbc0c31439b704e7b6dfdf859990"><div class="ttname"><a href="variables_8h.html#af206cbc0c31439b704e7b6dfdf859990">BoundaryFaceElements::b</a></div><div class="ttdeci">PetscInt b</div><div class="ttdoc">The two tangential axes, a &lt; b.</div><div class="ttdef"><b>Definition</b> <a href="variables_8h_source.html#l00417">variables.h:417</a></div></div>
+<div class="ttc" id="avariables_8h_html_structBoundaryFaceElements"><div class="ttname"><a href="variables_8h.html#structBoundaryFaceElements">BoundaryFaceElements</a></div><div class="ttdoc">The elements of one boundary face that this rank owns: one per interior cell beside the face,...</div><div class="ttdef"><b>Definition</b> <a href="variables_8h_source.html#l00415">variables.h:415</a></div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="grid_8h_a88c33dce12bae2e53bd7370f57548a76_cgraph.svg" width="628" height="91"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="grid_8h_a88c33dce12bae2e53bd7370f57548a76_cgraph.svg" width="100%" height="406"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>

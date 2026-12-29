@@ -50,6 +50,8 @@ var searchData=
   ['0cc45021_2dghost_2dupdate_2dpoisoning_2emd_47',['0cc45021-ghost-update-poisoning.md',['../0cc45021-ghost-update-poisoning_8md.html',1,'']]],
   ['0d34592_20poisson_20rewrite_48',['0d34592-poisson-rewrite',['../md_docs_2changelog_8d_20d34592-poisson-rewrite.html',1,'']]],
   ['0d34592_2dpoisson_2drewrite_2emd_49',['0d34592-poisson-rewrite.md',['../0d34592-poisson-rewrite_8md.html',1,'']]],
-  ['0e4e1af0_20specialised_20face_20kernels_50',['0e4e1af0-specialised-face-kernels',['../md_docs_2changelog_8d_20e4e1af0-specialised-face-kernels.html',1,'']]],
-  ['0e4e1af0_2dspecialised_2dface_2dkernels_2emd_51',['0e4e1af0-specialised-face-kernels.md',['../0e4e1af0-specialised-face-kernels_8md.html',1,'']]]
+  ['0e0c48f3_20face_20element_20loops_50',['0e0c48f3-face-element-loops',['../md_docs_2changelog_8d_20e0c48f3-face-element-loops.html',1,'']]],
+  ['0e0c48f3_2dface_2delement_2dloops_2emd_51',['0e0c48f3-face-element-loops.md',['../0e0c48f3-face-element-loops_8md.html',1,'']]],
+  ['0e4e1af0_20specialised_20face_20kernels_52',['0e4e1af0-specialised-face-kernels',['../md_docs_2changelog_8d_20e4e1af0-specialised-face-kernels.html',1,'']]],
+  ['0e4e1af0_2dspecialised_2dface_2dkernels_2emd_53',['0e4e1af0-specialised-face-kernels.md',['../0e4e1af0-specialised-face-kernels_8md.html',1,'']]]
 ];
