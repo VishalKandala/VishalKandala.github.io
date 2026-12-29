@@ -18,7 +18,7 @@ var searchData=
   ['face_20kernels_15',['0e4e1af0-specialised-face-kernels',['../md_docs_2changelog_8d_20e4e1af0-specialised-face-kernels.html',1,'']]],
   ['face_20layer_20ownership_16',['7779a702-face-layer-ownership',['../md_docs_2changelog_8d_27779a702-face-layer-ownership.html',1,'']]],
   ['face_20plane_20sync_20class_17',['9fc2a2c-face-plane-sync-class',['../md_docs_2changelog_8d_29fc2a2c-face-plane-sync-class.html',1,'']]],
-  ['face_20planes_18',['9941720-particle-face-planes',['../md_docs_2changelog_8d_29941720-particle-face-planes.html',1,'']]],
+  ['face_20planes_18',['face planes',['../md_docs_2changelog_8d_29941720-particle-face-planes.html',1,'9941720-particle-face-planes'],['../md_docs_2changelog_8d_2d58a6137-diagonal-face-planes.html',1,'d58a6137-diagonal-face-planes']]],
   ['face_20slots_19',['2e81565f-analytical-face-slots',['../md_docs_2changelog_8d_22e81565f-analytical-face-slots.html',1,'']]],
   ['face_20to_20index_20mapping_20',['Face-to-Index Mapping',['../grid_8h.html#face_geometry',1,'']]],
   ['faceflux_21',['FaceFlux',['../08_Solver_Reference.html#p08_cap_interp_faceflux_sub',1,'']]],

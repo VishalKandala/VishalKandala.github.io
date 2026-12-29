@@ -42,7 +42,7 @@ var searchData=
   ['face_20kernels_39',['0e4e1af0-specialised-face-kernels',['../md_docs_2changelog_8d_20e4e1af0-specialised-face-kernels.html',1,'']]],
   ['face_20layer_20ownership_40',['7779a702-face-layer-ownership',['../md_docs_2changelog_8d_27779a702-face-layer-ownership.html',1,'']]],
   ['face_20plane_20sync_20class_41',['9fc2a2c-face-plane-sync-class',['../md_docs_2changelog_8d_29fc2a2c-face-plane-sync-class.html',1,'']]],
-  ['face_20planes_42',['9941720-particle-face-planes',['../md_docs_2changelog_8d_29941720-particle-face-planes.html',1,'']]],
+  ['face_20planes_42',['face planes',['../md_docs_2changelog_8d_29941720-particle-face-planes.html',1,'9941720-particle-face-planes'],['../md_docs_2changelog_8d_2d58a6137-diagonal-face-planes.html',1,'d58a6137-diagonal-face-planes']]],
   ['face_20slots_43',['2e81565f-analytical-face-slots',['../md_docs_2changelog_8d_22e81565f-analytical-face-slots.html',1,'']]],
   ['face_20to_20index_20mapping_44',['Face-to-Index Mapping',['../grid_8h.html#face_geometry',1,'']]],
   ['face_5fid_45',['face_id',['../variables_8h.html#a663e18542c597f233fc52cd8160d1941',1,'BCContext::face_id'],['../variables_8h.html#a43d81caf7c9b0dfc29d388df974ebb31',1,'BoundaryFaceConfig::face_id']]],

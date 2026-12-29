@@ -146,7 +146,7 @@ var searchData=
   ['plane_20spectra_143',['12. Offline Line And Plane Spectra',['../60_Field_Statistics_Planned_Extensions.html#p60_spectra_partial_sec',1,'']]],
   ['plane_20sync_20class_144',['9fc2a2c-face-plane-sync-class',['../md_docs_2changelog_8d_29fc2a2c-face-plane-sync-class.html',1,'']]],
   ['plane_5fspectrum_145',['plane_spectrum',['../10_Post_Processing_Reference.html#p10_cap_spec_plane_spectrum_sub',1,'']]],
-  ['planes_146',['9941720-particle-face-planes',['../md_docs_2changelog_8d_29941720-particle-face-planes.html',1,'']]],
+  ['planes_146',['planes',['../md_docs_2changelog_8d_29941720-particle-face-planes.html',1,'9941720-particle-face-planes'],['../md_docs_2changelog_8d_2d58a6137-diagonal-face-planes.html',1,'d58a6137-diagonal-face-planes']]],
   ['planned_147',['15. Not Planned',['../60_Field_Statistics_Planned_Extensions.html#p60_notplanned_sec',1,'']]],
   ['planned_20extensions_148',['Field Statistics Planned Extensions',['../60_Field_Statistics_Planned_Extensions.html',1,'Documentation_Map']]],
   ['playbook_149',['Configuration Extension Playbook',['../16_Config_Extension_Playbook.html',1,'43_Developer_Portal_Index']]],
