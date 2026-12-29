@@ -106,7 +106,7 @@ var searchData=
   ['single_20checkpoint_20post_103',['6e50553-single-checkpoint-post',['../md_docs_2changelog_8d_26e50553-single-checkpoint-post.html',1,'']]],
   ['single_20pass_104',['febb8ca2-wall-function-single-pass',['../md_docs_2changelog_8d_2febb8ca2-wall-function-single-pass.html',1,'']]],
   ['singletons_105',['ac75448a-ompi-mca-singletons',['../md_docs_2changelog_8d_2ac75448a-ompi-mca-singletons.html',1,'']]],
-  ['size_106',['Choosing a coarse solver by coarse-grid size',['../25_Pressure_Poisson_GMRES_Multigrid.html#autotoc_md27',1,'']]],
+  ['size_106',['size',['../md_docs_2changelog_8d_2caf18c18-projected-vtk-frame-size.html',1,'caf18c18-projected-vtk-frame-size'],['../25_Pressure_Poisson_GMRES_Multigrid.html#autotoc_md27',1,'Choosing a coarse solver by coarse-grid size']]],
   ['size_20reporting_107',['9. Effective Sample Size Reporting',['../60_Field_Statistics_Planned_Extensions.html#p60_ess_sec',1,'']]],
   ['sizing_108',['bd8ec89b-case-design-job-sizing',['../md_docs_2changelog_8d_2bd8ec89b-case-design-job-sizing.html',1,'']]],
   ['skeleton_109',['1. Discrete Method Skeleton',['../23_Fractional_Step_Method.html#p23_equations_sec',1,'']]],
