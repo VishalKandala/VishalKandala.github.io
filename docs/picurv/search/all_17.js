@@ -162,7 +162,7 @@ var searchData=
   ['link_5fpattern_159',['LINK_PATTERN',['../namespacecheck__markdown__links.html#a0d49004cb489a8adbc8baec917b6e745',1,'check_markdown_links']]],
   ['links_160',['2. Top-Level Guide Links',['../30_Repository_Navigation.html#p30_top_links_sec',1,'']]],
   ['list_161',['List',['../deprecated.html',1,'Deprecated List'],['../variables_8h.html#aa89b8bc105d9a09d4e7c06e8b34078a7',1,'List:&#160;variables.h']]],
-  ['list_162',['list',['../variables_8h.html#structlist',1,'']]],
+  ['list_162',['list',['../md_docs_2changelog_8d_232b223ef-outlet-record-and-checkpoint-list.html',1,'32b223ef-outlet-record-and-checkpoint-list'],['../variables_8h.html#structlist',1,'list']]],
   ['list_20fix_163',['list fix',['../md_docs_2changelog_8d_20132b69-doxygen-list-fix.html',1,'0132b69-doxygen-list-fix'],['../md_docs_2changelog_8d_26742f2e-doxygen-bold-list-fix.html',1,'6742f2e-doxygen-bold-list-fix']]],
   ['list_20grammar_164',['3.1 The Ordered-List Grammar',['../48_Grid_Generator_Guide.html#p48_grammar_ssec',1,'']]],
   ['list_5fnode_165',['list_node',['../variables_8h.html#structlist__node',1,'']]],
